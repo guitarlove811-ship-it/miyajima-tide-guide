@@ -149,6 +149,10 @@ html{background:#e9eef0}body{background:transparent!important}
 .chip,.step,.nowbtn{border-radius:2px}
 .mood{border-radius:2px}
 .hero{margin-top:0.25rem}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.photo.top img{will-change:transform}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -466,6 +470,17 @@ $("nowbtn").addEventListener("click",function(){S.tm=defaultTime();renderStatus(
 document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){S.lang=b.getAttribute("data-lang");try{localStorage.setItem("miyajima-lang",S.lang);}catch(e){}renderAll();});});
 }
 start(null);
+})();
+</script>
+<script>
+(function(){
+var red=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var io=("IntersectionObserver" in window&&!red)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.08}):null;
+function rv(){if(!io)return;var l=document.querySelectorAll(".sec-h:not(.rv),.photo:not(.top):not(.rv),.wrap .card:not(.rv),.news:not(.rv)");
+for(var i=0;i<l.length;i++){l[i].classList.add("rv");io.observe(l[i]);}}
+rv();var t;if("MutationObserver" in window){new MutationObserver(function(){clearTimeout(t);t=setTimeout(rv,60);}).observe(document.getElementById("app"),{childList:true,subtree:true});}
+var img=document.getElementById("topimg"),tk=false;
+if(img&&!red){addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){var y=Math.min(scrollY,400);img.style.transform="translateY("+(y*0.25)+"px) scale(1.08)";tk=false;});},{passive:true});}
 })();
 </script>
 </body>
