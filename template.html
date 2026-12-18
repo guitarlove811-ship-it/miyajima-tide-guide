@@ -69,7 +69,7 @@ input[type=range]::-moz-range-track{height:0.3125rem;border-radius:3px;backgroun
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:2px solid var(--sea);margin-top:-9.5px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 input[type=range]::-moz-range-thumb{width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:2px solid var(--sea);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 h3{margin:0 0 0.625rem;font-size:0.875rem;font-weight:700}
-svg.ch{width:100%;height:auto;display:block;overflow:visible}
+svg.ch{width:100%;max-width:440px;height:auto;display:block;overflow:visible;margin:0 auto}
 .g{stroke:#ece4d3;stroke-width:1}.ax{fill:#6b7782;font:10.5px var(--font);font-variant-numeric:tabular-nums}
 .curve{fill:none;stroke:var(--sea);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.area{fill:url(#ga)}
 .band{fill:rgba(214,190,130,.22)}.th{stroke:var(--vermilion);stroke-width:1.2;stroke-dasharray:3 4}.thl{fill:var(--vermilion);font:700 10px var(--font);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
@@ -303,7 +303,7 @@ if(c){var box=$("days");box.scrollLeft=c.offsetLeft-box.clientWidth/2+c.offsetWi
 var p=parseKey(S.k);$("daylabel").textContent=L.dayLabel(p.y,p.m,p.d,dow(S.k));
 $("prev").disabled=idx(S.k)<=0;$("next").disabled=idx(S.k)>=KEYS.length-1;}
 
-function chartSVG(){var d=D[S.k],L=t();var W=360,H=212,ml=34,mr=12,mt=16,mb=24,ymin=-60,ymax=400;
+function chartSVG(){var d=D[S.k],L=t();var W=360,H=156,ml=34,mr=12,mt=16,mb=24,ymin=-60,ymax=400;
 function X(m){return ml+(m/1440)*(W-ml-mr);}function Y(v){return mt+(1-(v-ymin)/(ymax-ymin))*(H-mt-mb);}
 var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+L.chartTitle+'"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6a8a" stop-opacity=".22"/><stop offset=".75" stop-color="#1b6a8a" stop-opacity=".02"/><stop offset="1" stop-color="#72d4f0" stop-opacity="0"/></linearGradient></defs>';
 [0,100,200,300].forEach(function(v){s+='<line class="g" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(ml-6)+'" y="'+(Y(v)+3.5)+'" text-anchor="end">'+v+'</text>';});
