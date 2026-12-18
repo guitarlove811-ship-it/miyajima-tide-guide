@@ -121,6 +121,7 @@ def main():
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{mod}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    open(os.path.join(OUT, "google80a5ebcc358f124d.html"), "w").write("google-site-verification: google80a5ebcc358f124d.html")
     print(f"built {len(keys)} days ({first}..{last}), {len(urls)} urls")
 
 if __name__ == "__main__": main()
