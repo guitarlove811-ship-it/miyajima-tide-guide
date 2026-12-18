@@ -77,7 +77,7 @@ def decode(row):
 def head(title, desc, url, extra=""):
     t, d = html.escape(title), html.escape(desc)
     return (f'<meta name="description" content="{d}"><link rel="canonical" href="{url}">'
-            f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">'
+            f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Torii_and_Itsukushima_Shrine.jpg?width=1200"><meta name="twitter:card" content="summary_large_image">'
             f'<link rel="alternate" type="application/rss+xml" title="Miyajima tide feed" href="{SITE}/feed.xml">{extra}')
 
 def day_page(k, h, hi, lo, prev, nxt):
