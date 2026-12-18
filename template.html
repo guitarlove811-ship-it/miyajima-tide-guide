@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miyajima tide guide</title>
+<meta name="claude:search" content="A phone-sized tide guide for Miyajima and the Itsukushima Shrine torii in Hiroshima. An illustrated torii rises and sinks with the tide as you pick a day and time of visit. Shows high and low tide times, a tide chart, and basic ferry and fee info. English and Japanese. Also called a tide table or tide timetable.">
+<style>
+:root{--bg:#f5f0e6;--card:#fff;--ink:#1e2a33;--muted:#5f6b76;--line:#e3d9c6;--sea:#1b6a8a;--vermilion:#c4301c;--sand:#e8dcc2;--wash:#faf6ee;
+--font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;--mincho:"Hiragino Mincho ProN","Noto Serif JP","Yu Mincho","Iowan Old Style",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}
+html{font-size:12px;scroll-behavior:smooth;scroll-padding-top:104px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
+body{padding:0 0 max(2.125rem,env(safe-area-inset-bottom))}
+button,summary{font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform 150ms cubic-bezier(.23,1,.32,1),background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.chip:hover,.step:hover,.nowbtn:hover{border-color:#b9ab8f}.nav a:hover{color:var(--vermilion)}.lang button:hover{color:var(--ink)}}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2.5px solid var(--sea);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-property:background-color,color,opacity!important}button:active{transform:none!important}}
+a{color:var(--sea)}
+.mast{position:sticky;top:0;z-index:20;background:#fffdf8;border-bottom:1px solid var(--line)}
+.mast-in{max-width:693px;margin:0 auto;padding:max(0.5625rem,env(safe-area-inset-top)) 1rem 0;display:flex;justify-content:space-between;align-items:center;gap:0.75rem}
+.logo{display:flex;align-items:baseline;gap:0.5rem;text-decoration:none;color:var(--ink)}
+.logo b{font-family:var(--mincho);font-size:1.312rem;letter-spacing:.04em;font-weight:700}.logo span{font-size:0.75rem;color:var(--muted)}
+.logo i{display:inline-block;width:0.5625rem;height:0.5625rem;background:var(--vermilion);border-radius:1px;transform:translateY(-1px)}
+.lang{display:flex;border:1px solid var(--line);border-radius:0.375rem;overflow:hidden;flex:none}
+.lang button{border:0;background:#fff;color:var(--muted);font-weight:600;font-size:0.75rem;padding:0.375rem 0.6875rem;cursor:pointer}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.nav{max-width:693px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:4px 0.625rem 0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:0.5625rem 0.625rem 0.625rem;font-size:0.8438rem;font-weight:600;color:#3d4a55;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a:active{color:var(--vermilion);border-bottom-color:var(--vermilion)}
+.wrap{max-width:693px;margin:0 auto;padding:1rem 1rem 0;display:flex;flex-direction:column;gap:0.875rem}
+.crumb{margin:0;font-size:0.75rem;color:var(--muted)}
+h1{margin:2px 0 0;font-family:var(--mincho);font-size:1.688rem;line-height:1.22;font-weight:700}
+.lead{margin:0.375rem 0 0;font-size:0.875rem;line-height:1.65;color:#3d4a55}
+.sec-h{margin:0.875rem 0 0;padding-left:0.6875rem;border-left:4px solid var(--vermilion);font-family:var(--mincho);font-size:1.312rem;line-height:1.25;font-weight:700}
+.days{display:flex;gap:0.375rem;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -1rem;padding:2px 1rem 4px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.daybar{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem}
+.daybar h2{margin:0;font-size:0.9375rem;font-weight:700}
+.step{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0.375rem;width:2.375rem;height:2.125rem;font-size:1.125rem;line-height:1;display:grid;place-items:center;cursor:pointer}
+.step:disabled{opacity:.3;cursor:default;transform:none}
+.chip{flex:none;scroll-snap-align:center;min-width:3.375rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0.375rem;padding:0.4375rem 0.5rem;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+.chip small{font-size:0.6562rem;color:var(--muted);white-space:nowrap}
+.chip b{font-size:1.062rem;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}.chip[aria-pressed="true"] small{color:#cfd6dc}
+.chip.today b::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--vermilion);margin:3px auto 0}
+.hero{border-radius:0.5rem 0.5rem 0 0;overflow:hidden;position:relative;background:#0d1f2d;border:1px solid var(--line);border-bottom:0}
+.hero svg{display:block;width:100%;height:auto}
+.cap{position:absolute;right:0.5rem;top:0.5rem;font-size:0.625rem;line-height:1.2;padding:3px 0.4375rem;border-radius:4px;background:rgba(255,255,255,.82);color:#41505b}
+.over{background:#fff;border:1px solid var(--line);border-top:3px solid var(--vermilion);border-radius:0 0 0.5rem 0.5rem;padding:0.875rem 1rem 0.9375rem}
+.mood{display:inline-flex;align-items:center;gap:0.4375rem;margin:0;font-size:0.75rem;font-weight:700;color:var(--sea);border:1px solid #bcd7e2;background:#eef6f9;padding:3px 0.5625rem;border-radius:4px}
+.mood.walk{color:#7a5a1e;border-color:#e2cf9f;background:#faf2de}.mood.moving{color:#46525c;border-color:var(--line);background:var(--wash)}
+.dot{width:0.375rem;height:0.375rem;border-radius:50%;background:currentColor}
+.over .headline,.headline{margin:0.5rem 0 0;font-family:var(--mincho);font-size:clamp(1.188rem,5.2vw,1.375rem);line-height:1.3;font-weight:700;text-wrap:balance}
+.lvl{display:flex;align-items:baseline;gap:0.4375rem;margin-top:0.375rem;font-variant-numeric:tabular-nums}
+.lvl b{font-size:2.5rem;line-height:1;font-weight:700}.lvl span{font-size:0.8438rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:0.5rem;padding:0.9375rem 1rem}
+.ctl .sub,.sub{margin:0;font-size:0.875rem;line-height:1.65;color:#3d4a55}
+.slider{margin-top:0.75rem;padding-top:0.6875rem;border-top:1px solid var(--line)}
+.slider label{display:flex;justify-content:space-between;align-items:center;font-size:0.8125rem;font-weight:700;margin-bottom:4px}
+.slider output{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.nowbtn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0.3125rem;font-size:0.75rem;font-weight:700;padding:4px 0.625rem;margin-left:0.5rem;cursor:pointer}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2.125rem;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:0.3125rem;border-radius:3px;background:linear-gradient(90deg,#9cc3d3,var(--sea))}
+input[type=range]::-moz-range-track{height:0.3125rem;border-radius:3px;background:linear-gradient(90deg,#9cc3d3,var(--sea))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:2px solid var(--sea);margin-top:-9.5px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:2px solid var(--sea);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+h3{margin:0 0 0.625rem;font-size:0.875rem;font-weight:700}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}
+.g{stroke:#ece4d3;stroke-width:1}.ax{fill:#6b7782;font:10.5px var(--font);font-variant-numeric:tabular-nums}
+.curve{fill:none;stroke:var(--sea);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.area{fill:url(#ga)}
+.band{fill:rgba(214,190,130,.22)}.th{stroke:var(--vermilion);stroke-width:1.2;stroke-dasharray:3 4}.thl{fill:var(--vermilion);font:700 10px var(--font);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.pt{fill:#fff;stroke:var(--sea);stroke-width:2}.pl{fill:var(--ink);font:700 10.5px var(--font);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.cur{stroke:var(--vermilion);stroke-width:1.5}.curhalo{fill:var(--vermilion);opacity:.18}.curdot{fill:var(--vermilion);stroke:#fff;stroke-width:2.2}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:3px 0.75rem;padding:0.75rem 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0;padding-top:2px}.ev:last-of-type{padding-bottom:2px}
+.pill{grid-row:span 2;align-self:start;font-size:0.75rem;font-weight:700;border-radius:4px;padding:0.3125rem 0;width:2.875rem;text-align:center;margin-top:2px}
+.pill.H{background:#eef6f9;color:var(--sea);border:1px solid #bcd7e2}.pill.L{background:#faf2de;color:#7a5a1e;border:1px solid #e2cf9f}
+.ev .t{font-size:1.125rem;font-weight:700;font-variant-numeric:tabular-nums}.ev .t span{font-weight:500;color:var(--muted);font-size:0.8125rem;margin-left:0.5rem}
+.ev p{margin:0;font-size:0.8125rem;line-height:1.55;color:var(--muted)}
+.news h3{margin:0 0 2px;font-family:var(--mincho);font-size:1.062rem}.news .ns{font-size:0.75rem;color:var(--muted);margin:0 0 4px}.news ul{list-style:none;margin:0;padding:0}.news li{padding:0.625rem 0;border-top:1px solid var(--line);font-size:0.875rem;line-height:1.5}.news li:first-child{border-top:0}.news a{color:var(--ink);text-decoration:none;font-weight:600}.news a:hover{text-decoration:underline}.news time{display:block;font-size:0.75rem;color:var(--muted);font-weight:400}
+.art{display:block;width:100%;height:5.75rem;border-radius:0.375rem;margin:0 0 0.75rem}
+.guide{display:flex;flex-direction:column;gap:0.625rem}
+.guide .foot{margin:2px 2px 0}
+.glance{margin:0 0 2px;border:1px solid var(--line);border-radius:0.375rem;background:var(--wash);display:grid;grid-template-columns:auto 1fr}
+.glance dt,.glance dd{margin:0;padding:0.5rem 0.625rem;font-size:0.8125rem;line-height:1.45;border-top:1px solid var(--line)}
+.glance dt:first-of-type,.glance dt:first-of-type+dd{border-top:0}
+.glance dt{font-weight:700;color:#3d4a55;background:#f1eadb;white-space:nowrap}
+.notice{margin:0.75rem 0 0;padding:0.5625rem 0.6875rem;font-size:0.8125rem;line-height:1.55;background:#fff6dc;border:1px solid #ecd99b;border-radius:0.375rem;color:#5b4a14}
+.facts li b{font-weight:700}
+.ph{margin:0.625rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column}
+.ph li{display:grid;gap:1px;padding:0.5625rem 0;border-top:1px solid var(--line)}
+.ph li:first-child{border-top:0}
+.ph .jp{font-size:1.062rem;font-weight:700}
+.ph .ro{font-size:0.8125rem;color:var(--sea)}
+.ph .me{font-size:0.8125rem;color:var(--muted)}
+.sh{margin:1rem 0 0;font-size:0.875rem;font-weight:700}
+.facts{margin:0.75rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0.5625rem}
+.facts li{font-size:0.875rem;line-height:1.65;padding-left:0.875rem;position:relative;color:#2b3740}
+.facts li::before{content:"";position:absolute;left:0;top:.7em;width:0.3125rem;height:0.3125rem;background:var(--vermilion)}
+.note{font-size:0.75rem;line-height:1.55;color:var(--muted);margin:0.375rem 2px 0}
+.foot{font-size:0.7188rem;line-height:1.7;color:#6b7782;margin:2px 2px 0}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <a class="logo" href="#top"><i></i><b>宮島</b><span id="eyebrow">Miyajima</span></a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button></div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Sections"></nav>
+</header>
+<main id="app">
+<div class="wrap" id="top">
+  <div><p class="crumb" id="crumb"></p><h1 id="title"></h1><p class="lead" id="lead"></p></div>
+  <h2 class="sec-h" id="tide"></h2>
+  <section aria-label="Day">
+    <div class="daybar"><button type="button" class="step" id="prev" aria-label="Previous day">‹</button><h2 id="daylabel"></h2><button type="button" class="step" id="next" aria-label="Next day">›</button></div>
+    <div class="days" id="days"></div>
+    <p class="note" id="rangeNote" hidden></p>
+  </section>
+  <div>
+    <div class="hero"><div id="hero"></div></div>
+    <div class="over" aria-live="polite">
+      <p class="mood" id="mood"><span class="dot"></span><span id="moodtxt"></span></p>
+      <p class="headline" id="headline"></p>
+      <div class="lvl"><b id="lvlnum"></b><span id="lvlunit"></span><span id="trend"></span></div>
+    </div>
+  </div>
+  <section class="card ctl">
+    <p class="sub" id="sub"></p>
+    <div class="slider">
+      <label for="tm"><span id="tmlabel"></span><span><output id="tmout" for="tm"></output><button type="button" class="nowbtn" id="nowbtn" hidden></button></span></label>
+      <input type="range" id="tm" min="300" max="1260" step="10" value="600">
+    </div>
+  </section>
+  <section class="card"><h3 id="charttitle"></h3><div id="chart"></div></section>
+  <section class="card"><h3 id="listtitle"></h3><div id="events"></div></section>
+  __NEWS__
+  <section class="guide" id="guide"></section>
+  <h2 class="sec-h" id="basics"></h2><div class="card"><ul class="facts" id="facts" style="margin-top:0"></ul></div>
+  <p class="foot" id="foot"></p>
+  <p class="foot" id="badge"></p>
+</div>
+</main>
+
+<script id="tide-data" type="text/plain">
+__TIDE_DATA__
+</script>
+<script>
+(function(){
+"use strict";
+var RAW=document.getElementById("tide-data").textContent.trim().split("\n");
+var D={},KEYS=[];
+function ev(s){s=s.slice(2);if(!s)return[];return s.split(";").map(function(x){var p=x.split("/");return{m:+p[0].slice(0,2)*60+ +p[0].slice(2),v:+p[1]};});}
+RAW.forEach(function(line){var p=line.split("|");var k=p[0];D[k]={k:k,h:p[1].split(",").map(Number),hi:ev(p[2]),lo:ev(p[3])};KEYS.push(k);});
+var DOW_EN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DOW_JA=["日","月","火","水","木","金","土"];
+var MON_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var T={
+en:{eyebrow:"Miyajima · Itsukushima Shrine",title:"Tide guide",
+badge:function(a,b){return"Prototype. Predicted tides for "+a+" to "+b+".";},
+prev:"Previous day",next:"Next day",tmLabel:"Time of visit",nowBtn:"Now",level:"cm",
+rising:"Rising",falling:"Falling",
+moodAfloat:"High water",moodWalk:"Low water",moodMoving:"Tide moving",
+hAfloat:"The shrine looks like it floats",
+sAfloat:function(v){return"Water level is about "+v+" cm. At 250 cm or more the shrine and torii stand in the sea (unofficial rule of thumb).";},
+hWalk:"Low water: the torii may stand on sand",
+sWalk:function(t,v){return"Low tide is at "+t+" ("+v+" cm). Around this time the sand near the torii is likely to be exposed. This is a rough guess, not an official rule. Follow signs on site; the sea comes back.";},
+hMoving:"Water is on the move",
+sMoving:function(dir,t,v,type){return(type==="H"?"Heading to high tide at ":"Heading to low tide at ")+t+" ("+v+" cm).";},
+chartTitle:"Water level through the day (cm)",line250:"250 cm",illus:"Schematic illustration, not to scale",
+listTitle:"High and low tides",high:"High",low:"Low",
+afloatWin:function(a,b){return"Looks afloat roughly "+a+" to "+b+" (level 250 cm or more).";},
+noAfloat:"Stays under 250 cm, so the shrine is only partly in the water.",
+walkAround:function(a,b){return"Likely sand around the torii about "+a+" to "+b+" (rough guess).";},
+factsTitle:"Good to know",
+facts:[
+"Ferry from Miyajimaguchi takes about 10 minutes and costs ¥200 one way (adult). Two companies run it: JR West Miyajima Ferry and Miyajima Matsudai Kisen.",
+"Miyajima visitor tax is ¥100 per entry to the island, paid on top of the fare.",
+"Seeing the torii from outside the shrine is free. Going inside the shrine costs ¥300 for adults.",
+"The torii is about 16.6 m tall."
+],
+guideTitle:"Plan your visit",crumb:"Hiroshima › Miyajima",lead:"The torii looks very different at high and low tide. Check the tide first.",secTide:"Tide and the torii",nav:[["tide","Tide"],["news","News"],["eat","Eat"],["explore","Explore"],["ropeway","Ropeway"],["japanese","Japanese"],["basics","Basics"]],
+guideNote:"Checked Dec 2026 on official sites and travel guides. Hours and fares change: confirm before you go.",
+guide:[{"id": "eat", "t": "Eat on the island", "items": ["Try three things: <b>grilled oysters</b>, <b>anago-meshi</b> (grilled sea eel on rice) and <b>momiji manju</b> (maple-leaf cakes; fried on a stick = <b>age-momiji</b>).", "<b>Omotesando</b>, a 350 m covered street from the pier to the shrine, has stalls, eel restaurants and sweets.", "Many stalls close around 5 pm (travel sites). Eat before you head back.", "Most dishes contain seafood or wheat: see the allergy phrase below. Deer grab food and paper, so keep both in your bag."]}, {"id": "explore", "glance": [["Shrine", "¥300 adults · 6:30–17:00 in December"], ["Senjokaku", "8:30–16:30 all year"], ["Daisho-in", "Free · 8:00–17:00"], ["Time needed", "4–6 hours (more with Mt. Misen)"]], "t": "Getting around the island", "items": ["Pier to shrine: about 10 minutes on foot along the sea.", "Plan 4 to 6 hours. A simple route: shrine in the morning, lunch on Omotesando, then Daisho-in or the ropeway.", "<b>Senjokaku</b> is a huge wooden hall. <b>Mt. Misen</b> takes 1.5 to 2.5 hours on foot from town, or take the ropeway.", "Do not feed the wild deer."]}, {"id": "ropeway", "glance": [["Ride time", "About 15 min up (2 lines)"], ["Hours", "Up 9:00–16:00 · Down 9:20–16:30"], ["Fare", "Adult round trip ¥2,000 · one way ¥1,100 · child ¥1,000 round trip"], ["Pay", "Card, IC card, PayPay at the bottom only"]], "notice": "Closes in strong wind or thunder, and for maintenance twice a year. One travel site reports 18 Jan to 1 Mar 2027: confirm on the official site.", "t": "Miyajima Ropeway (Mt. Misen)", "items": ["Two lines: Momijidani → Kayatani (about 10 min, change cars) → Shishiiwa (about 4 min).", "Free shuttle bus to Momijidani Station (about 3 min ride). On foot from the pier: about 20 to 25 min.", "Last car down is 16:30. If you miss it, you walk down.", "The summit is about 30 min on foot from Shishiiwa. The Shishiiwa viewpoint is good too."]}, {"id": "japanese", "t": "Easy Japanese", "phrases": [["ありがとうございます", "Arigatō gozaimasu", "Thank you"], ["すみません", "Sumimasen", "Excuse me / sorry"], ["これをください", "Kore o kudasai", "This one, please"], ["いくらですか", "Ikura desu ka", "How much is it?"], ["カードは使えますか", "Kādo wa tsukaemasu ka", "Can I pay by card?"], ["トイレはどこですか", "Toire wa doko desu ka", "Where is the toilet?"], ["ロープウェーの乗り場はどこですか", "Rōpuwē no noriba wa doko desu ka", "Where is the ropeway?"], ["次のフェリーは何時ですか", "Tsugi no ferī wa nanji desu ka", "What time is the next ferry?"], ["写真を撮ってもいいですか", "Shashin o totte mo ii desu ka", "May I take a photo?"], ["牡蠣アレルギーがあります", "Kaki arerugī ga arimasu", "I am allergic to oysters"], ["おいしい！", "Oishii!", "Delicious!"]], "signs": [["大鳥居", "Ō-torii", "The big torii gate"], ["厳島神社", "Itsukushima Jinja", "Itsukushima Shrine"], ["弥山", "Misen", "Mt. Misen"], ["乗り場", "Noriba", "Boarding point"], ["入口 / 出口", "Iriguchi / Deguchi", "Entrance / Exit"], ["満潮 / 干潮", "Manchō / Kanchō", "High tide / Low tide"]], "signsTitle": "Words you will see"}],
+foot:"Tide data: Japan Meteorological Agency tide tables (Hiroshima station, astronomical predictions), reprocessed for this page. Levels are in cm above the chart datum used in the table. Real water levels shift with weather and pressure, and Itsukushima port runs slightly earlier than Hiroshima port. Fees checked in December 2026; confirm on official sites before you go. The 250 cm line and the low-tide windows are rough guides, not official thresholds.",
+outOfRange:function(a,b){return"Today is outside the data range ("+a+" to "+b+"). Showing the nearest day.";},
+dayLabel:function(y,m,d,w){return DOW_EN[w]+" "+d+" "+MON_EN[m-1]+" "+y;},
+dateShort:function(y,m,d){return d+" "+MON_EN[m-1]+" "+y;}},
+ja:{eyebrow:"宮島 · 嚴島神社",title:"潮位ガイド",
+badge:function(a,b){return"試作版です。"+a+"〜"+b+"の予測潮位を表示します。";},
+prev:"前の日",next:"次の日",tmLabel:"訪れる時刻",nowBtn:"いま",level:"cm",
+rising:"上げ潮",falling:"下げ潮",
+moodAfloat:"満ち潮",moodWalk:"引き潮",moodMoving:"潮が動いています",
+hAfloat:"社殿が海に浮かんで見える時間帯",
+sAfloat:function(v){return"潮位は約"+v+"cmです。250cm以上で、社殿と大鳥居が海の中に立つ姿になります（公式ではない目安）。";},
+hWalk:"引き潮：大鳥居の足元に砂が出るかも",
+sWalk:function(t,v){return"干潮は"+t+"（"+v+"cm）です。この前後は大鳥居の周りの砂が出やすくなります。あくまで私の推測で、公式の基準ではありません。現地の案内に従ってください。潮は戻ってきます。";},
+hMoving:"潮が動いている時間帯",
+sMoving:function(dir,t,v,type){return(type==="H"?"満潮":"干潮")+"（"+t+"、"+v+"cm）に向かっています。";},
+chartTitle:"一日の潮位の変化（cm）",line250:"250cm",illus:"イメージ図（縮尺は実際と異なります）",
+listTitle:"満潮と干潮",high:"満潮",low:"干潮",
+afloatWin:function(a,b){return"およそ"+a+"〜"+b+"は浮かんで見えます（潮位250cm以上）。";},
+noAfloat:"潮位は250cmに届かず、社殿は一部だけ海に浸かります。",
+walkAround:function(a,b){return"大鳥居の周りに砂が出そうなのはおよそ"+a+"〜"+b+"（推測）。";},
+factsTitle:"知っておきたいこと",
+facts:[
+"宮島口からフェリーで約10分、片道200円（大人）です。JR西日本宮島フェリーと宮島松大汽船の2社が運航しています。",
+"宮島訪問税は島に入るたびに1人100円で、運賃とは別に払います。",
+"大鳥居を境内の外から見るのは無料です。嚴島神社に昇殿するときは大人300円です。",
+"大鳥居の高さは約16.6mです。"
+],
+guideTitle:"観光ガイド（外国の方向け）",crumb:"広島 › 宮島",lead:"大鳥居は満潮と干潮でまったく違う姿になります。まず潮を確認しましょう。",secTide:"潮と大鳥居",nav:[["tide","潮位"],["news","お知らせ"],["eat","食べる"],["explore","歩く"],["ropeway","ロープウェー"],["japanese","日本語"],["basics","基本情報"]],
+guideNote:"2026年12月に公式サイトと旅行ガイドで確認。時間・料金は変わるので、行く前に確認してください。",
+guide:[{"id": "eat", "t": "島で食べるもの", "items": ["名物は3つ。<b>焼き牡蠣</b>、<b>あなご飯</b>（焼き穴子をのせたごはん）、<b>もみじ饅頭</b>（串に刺して揚げたものは<b>揚げもみじ</b>）。", "<b>表参道商店街</b>は桟橋から神社までの約350mのアーケード。屋台、穴子の店、お菓子が並びます。", "屋台は午後5時ごろに閉まる店が多いそうです（旅行サイト）。帰る前に食べましょう。", "海産物と小麦を使う料理が多いです。アレルギーは下の文を見せてください。鹿は食べ物や紙を取るので、かばんにしまいます。"]}, {"id": "explore", "glance": [["嚴島神社", "大人300円 · 12月は6:30〜17:00"], ["千畳閣", "通年 8:30〜16:30"], ["大聖院", "無料 · 8:00〜17:00"], ["所要時間", "4〜6時間（弥山に登るならさらに）"]], "t": "島の回り方", "items": ["桟橋から神社まで、海沿いを歩いて約10分。", "目安は4〜6時間。午前に神社、昼は表参道で食事、そのあと大聖院かロープウェーが簡単です。", "<b>千畳閣</b>は大きな木造の建物。<b>弥山</b>は町から歩いて1.5〜2.5時間、ロープウェーなら短くなります。", "野生の鹿にえさはあげないでください。"]}, {"id": "ropeway", "glance": [["乗車時間", "上りで約15分（2路線）"], ["時間", "上り9:00〜16:00 · 下り9:20〜16:30"], ["料金", "大人 往復2,000円 · 片道1,100円 · 小学生 往復1,000円"], ["支払い", "カード・交通系IC・PayPay（麓の駅のみ）"]], "notice": "強風や雷で運休し、年2回は整備で休みます。旅行サイトでは2027年1月18日〜3月1日と伝えています。公式サイトで確認してください。", "t": "宮島ロープウエー（弥山）", "items": ["2路線：紅葉谷 → 榧谷（約10分、乗り換え）→ 獅子岩（約4分）。", "紅葉谷駅へは無料シャトルバス（乗車約3分）。桟橋から歩くと約20〜25分。", "下りの最終は16:30。乗り遅れると歩いて下ります。", "山頂は獅子岩駅から歩いて約30分。獅子岩展望台も眺めがよいです。"]}, {"id": "japanese", "t": "やさしい日本語（見せて使う）", "phrases": [["ありがとうございます", "Arigatō gozaimasu", "Thank you"], ["すみません", "Sumimasen", "Excuse me / sorry"], ["これをください", "Kore o kudasai", "This one, please"], ["いくらですか", "Ikura desu ka", "How much is it?"], ["カードは使えますか", "Kādo wa tsukaemasu ka", "Can I pay by card?"], ["トイレはどこですか", "Toire wa doko desu ka", "Where is the toilet?"], ["ロープウェーの乗り場はどこですか", "Rōpuwē no noriba wa doko desu ka", "Where is the ropeway?"], ["次のフェリーは何時ですか", "Tsugi no ferī wa nanji desu ka", "What time is the next ferry?"], ["写真を撮ってもいいですか", "Shashin o totte mo ii desu ka", "May I take a photo?"], ["牡蠣アレルギーがあります", "Kaki arerugī ga arimasu", "I am allergic to oysters"], ["おいしい！", "Oishii!", "Delicious!"]], "signs": [["大鳥居", "Ō-torii", "The big torii gate"], ["厳島神社", "Itsukushima Jinja", "Itsukushima Shrine"], ["弥山", "Misen", "Mt. Misen"], ["乗り場", "Noriba", "Boarding point"], ["入口 / 出口", "Iriguchi / Deguchi", "Entrance / Exit"], ["満潮 / 干潮", "Manchō / Kanchō", "High tide / Low tide"]], "signsTitle": "よく見る言葉（英語の意味つき）"}],
+foot:"潮位データ：気象庁の潮位表（広島、天文潮位の推算値）を加工して作成しました。数値は表の基準面からの高さ(cm)です。実際の潮位は天気や気圧で変わります。厳島港は広島港より少し早く潮が動きます。料金は2026年12月に確認した内容です。お出かけ前に公式サイトでご確認ください。250cmの線と引き潮の時間帯は目安で、公式の基準ではありません。",
+outOfRange:function(a,b){return"今日は表示できる期間（"+a+"〜"+b+"）の外です。いちばん近い日を表示しています。";},
+dayLabel:function(y,m,d,w){return y+"年"+m+"月"+d+"日（"+DOW_JA[w]+"）";},
+dateShort:function(y,m,d){return y+"年"+m+"月"+d+"日";}}
+};
+var TH=250,LOWBAND=60;
+function parseKey(k){return{y:+k.slice(0,4),m:+k.slice(4,6),d:+k.slice(6,8)};}
+function dow(k){var p=parseKey(k);return new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay();}
+function hhmm(m){m=Math.round(m);var h=Math.floor(m/60)%24,mm=m%60;return(h<10?"0":"")+h+":"+(mm<10?"0":"")+mm;}
+function tokyoNow(){var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());var o={};parts.forEach(function(p){o[p.type]=p.value;});return{key:o.year+o.month+o.day,min:+o.hour*60+ +o.minute};}
+function idx(k){return KEYS.indexOf(k);}
+function val(k,i){if(i<0){var pk=KEYS[idx(k)-1];return pk?D[pk].h[24+i]:D[k].h[0];}if(i>23){var nk=KEYS[idx(k)+1];return nk?D[nk].h[i-24]:D[k].h[23];}return D[k].h[i];}
+function lvl(k,m){var i=Math.max(0,Math.min(23,Math.floor(m/60)));var f=(m-i*60)/60;var p0=val(k,i-1),p1=val(k,i),p2=val(k,i+1),p3=val(k,i+2);
+return 0.5*((2*p1)+(-p0+p2)*f+(2*p0-5*p1+4*p2-p3)*f*f+(-p0+3*p1-3*p2+p3)*f*f*f);}
+function extremes(k){var d=D[k],a=[];d.hi.forEach(function(e){a.push({m:e.m,v:e.v,t:"H"});});d.lo.forEach(function(e){a.push({m:e.m,v:e.v,t:"L"});});
+var nk=KEYS[idx(k)+1];if(nk){D[nk].hi.forEach(function(e){a.push({m:e.m+1440,v:e.v,t:"H"});});D[nk].lo.forEach(function(e){a.push({m:e.m+1440,v:e.v,t:"L"});});}
+a.sort(function(x,y){return x.m-y.m;});return a;}
+function windows(k,test){var out=[],s=null;for(var m=0;m<=1440;m+=5){var on=test(lvl(k,Math.min(m,1439)));if(on&&s===null)s=m;if(!on&&s!==null){out.push([s,m-5]);s=null;}}if(s!==null)out.push([s,1440]);return out;}
+
+var S={k:KEYS[0],tm:600,lang:"en"};
+var todayInfo=tokyoNow();var clamped=false;
+function pickStart(){var k=todayInfo.key;if(D[k])return k;clamped=true;return k<KEYS[0]?KEYS[0]:KEYS[KEYS.length-1];}
+function isToday(){return S.k===todayInfo.key;}
+function t(){return T[S.lang];}
+function $(i){return document.getElementById(i);}
+
+function artSVG(id){var o='<svg class="art" viewBox="0 0 360 92" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">',e='</svg>';
+if(id==="eat")return o+'<rect width="360" height="92" fill="#f1e5c8"/><g transform="translate(86 30)"><path d="M-46 8h92a46 40 0 0 1-92 0z" fill="#c4301c"/><ellipse cx="0" cy="8" rx="46" ry="12" fill="#fffaf0"/><rect x="-30" y="-4" width="26" height="9" rx="4.5" fill="#8a4b24" transform="rotate(-12)"/><rect x="-6" y="-6" width="30" height="9" rx="4.5" fill="#a15c2c" transform="rotate(8)"/></g><g transform="translate(200 46)"><path d="M0-30l8 14 16-4-6 15 14 8-17 2 3 17-14-9-14 9 3-17-17-2 14-8-6-15 16 4z" fill="#d9482b" transform="scale(.85)"/></g><g transform="translate(276 52)"><ellipse rx="34" ry="20" fill="#cfd3d0"/><ellipse rx="28" ry="14" fill="#f2efe6"/><path d="M-18 0q18-12 36 0q-18 10-36 0z" fill="#e6dfcd"/></g>'+e;
+if(id==="explore")return o+'<rect width="360" height="92" fill="#dbeaf0"/><path d="M0 92V58q60-34 130-6t130-8q60-10 100 14v34z" fill="#6f9a7c"/><g transform="translate(66 28)"><rect x="-22" y="0" width="5" height="40" fill="#c4301c"/><rect x="17" y="0" width="5" height="40" fill="#c4301c"/><rect x="-30" y="-2" width="60" height="6" fill="#c4301c"/><rect x="-24" y="10" width="48" height="4" fill="#c4301c"/></g><g transform="translate(250 38)"><ellipse cx="0" cy="22" rx="26" ry="14" fill="#a8743f"/><g stroke="#8a5a2c" stroke-width="4" stroke-linecap="round"><path d="M-16 30v22M-6 32v20M10 32v20M20 30v22"/></g><path d="M20 18l12-14" stroke="#a8743f" stroke-width="9" stroke-linecap="round"/><ellipse cx="36" cy="2" rx="9" ry="6" fill="#a8743f"/><path d="M33-4l-4-12m4 12l6-12m-2 12l4-9" stroke="#5c3d1e" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="30" cy="22" r="1.6" fill="#fff" opacity=".7"/></g>'+e;
+if(id==="ropeway")return o+'<defs><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccbe0"/><stop offset="1" stop-color="#e8f2f4"/></linearGradient></defs><rect width="360" height="92" fill="url(#rs)"/><path d="M0 92V50l70-22 60 24 70-34 70 36 90-14v52z" fill="#6f9a7c"/><path d="M0 92V68l90-18 80 14 90-20 100 22v26z" fill="#4f7a5d"/><path d="M-4 70L364 14" stroke="#444" stroke-width="1.6"/><g transform="translate(176 40) rotate(-8)"><path d="M0 0v10" stroke="#444" stroke-width="1.6"/><rect x="-17" y="10" width="34" height="24" rx="4" fill="#c4301c"/><rect x="-12" y="14" width="10" height="11" fill="#fff" opacity=".85"/><rect x="2" y="14" width="10" height="11" fill="#fff" opacity=".85"/></g>'+e;
+if(id==="japanese")return o+'<rect width="360" height="92" fill="#f1e5c8"/><g><rect x="34" y="14" width="150" height="40" rx="10" fill="#fff"/><path d="M60 54l-6 14 18-14z" fill="#fff"/><text x="109" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a33" font-family="var(--font)">ありがとう</text></g><g><rect x="196" y="34" width="130" height="40" rx="10" fill="#c4301c"/><path d="M300 74l6 12-20-12z" fill="#c4301c"/><text x="261" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="var(--font)">Thank you</text></g>'+e;
+return"";}
+function renderGuide(L){var h='';
+L.guide.forEach(function(g,i){h+='<h2 class="sec-h" id="'+g.id+'">'+g.t+'</h2><div class="card gd">'+artSVG(g.id);
+if(g.glance)h+='<dl class="glance">'+g.glance.map(function(r){return'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>';}).join("")+'</dl>';
+if(g.notice)h+='<p class="notice">'+g.notice+'</p>';
+if(g.items)h+='<ul class="facts">'+g.items.map(function(x){return'<li>'+x+'</li>';}).join("")+'</ul>';
+if(g.phrases){h+='<ul class="ph">'+g.phrases.map(function(p){return'<li><span class="jp" lang="ja">'+p[0]+'</span><span class="ro">'+p[1]+'</span><span class="me">'+p[2]+'</span></li>';}).join("")+'</ul>';
+h+='<h4 class="sh">'+g.signsTitle+'</h4><ul class="ph">'+g.signs.map(function(p){return'<li><span class="jp" lang="ja">'+p[0]+'</span><span class="ro">'+p[1]+'</span><span class="me">'+p[2]+'</span></li>';}).join("")+'</ul>';}
+h+='</div>';});
+h+='<p class="foot">'+L.guideNote+'</p>';$("guide").innerHTML=h;}
+function renderStatic(){var L=t();document.documentElement.lang=S.lang;
+$("eyebrow").textContent=L.eyebrow;$("title").textContent=L.title;
+var a=parseKey(KEYS[0]),b=parseKey(KEYS[KEYS.length-1]);
+$("badge").textContent=L.badge(L.dateShort(a.y,a.m,a.d),L.dateShort(b.y,b.m,b.d));
+$("prev").setAttribute("aria-label",L.prev);$("next").setAttribute("aria-label",L.next);
+$("tmlabel").textContent=L.tmLabel;$("nowbtn").textContent=L.nowBtn;
+$("charttitle").textContent=L.chartTitle;$("listtitle").textContent=L.listTitle;$("basics").textContent=L.factsTitle;
+$("facts").innerHTML=L.facts.map(function(x){return"<li>"+x+"</li>";}).join("");
+$("foot").textContent=L.foot;renderGuide(L);$("crumb").textContent=L.crumb;$("lead").textContent=L.lead;$("tide").textContent=L.secTide;$("nav").innerHTML=L.nav.map(function(n){return'<a href="#'+n[0]+'">'+n[1]+'</a>';}).join("");
+var rn=$("rangeNote");if(clamped){rn.hidden=false;rn.textContent=L.outOfRange(L.dateShort(a.y,a.m,a.d),L.dateShort(b.y,b.m,b.d));}else rn.hidden=true;
+document.querySelectorAll("[data-lang]").forEach(function(btn){btn.setAttribute("aria-pressed",String(btn.getAttribute("data-lang")===S.lang));});
+}
+function renderDays(){var L=t();var h="";KEYS.forEach(function(k){var p=parseKey(k),w=dow(k);var wd=S.lang==="ja"?DOW_JA[w]:DOW_EN[w];
+h+='<button type="button" class="chip'+(k===todayInfo.key?" today":"")+'" data-k="'+k+'" aria-pressed="'+(k===S.k)+'"><small>'+((p.d===1||k===KEYS[0])?(S.lang==='ja'?p.m+'月 ':MON_EN[p.m-1]+' '):'')+wd+'</small><b>'+p.d+'</b></button>';});
+$("days").innerHTML=h;var c=$("days").querySelector('[aria-pressed="true"]');
+if(c){var box=$("days");box.scrollLeft=c.offsetLeft-box.clientWidth/2+c.offsetWidth/2;}
+var p=parseKey(S.k);$("daylabel").textContent=L.dayLabel(p.y,p.m,p.d,dow(S.k));
+$("prev").disabled=idx(S.k)<=0;$("next").disabled=idx(S.k)>=KEYS.length-1;}
+
+function chartSVG(){var d=D[S.k],L=t();var W=360,H=212,ml=34,mr=12,mt=16,mb=24,ymin=-60,ymax=400;
+function X(m){return ml+(m/1440)*(W-ml-mr);}function Y(v){return mt+(1-(v-ymin)/(ymax-ymin))*(H-mt-mb);}
+var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+L.chartTitle+'"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6a8a" stop-opacity=".22"/><stop offset=".75" stop-color="#1b6a8a" stop-opacity=".02"/><stop offset="1" stop-color="#72d4f0" stop-opacity="0"/></linearGradient></defs>';
+[0,100,200,300].forEach(function(v){s+='<line class="g" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(ml-6)+'" y="'+(Y(v)+3.5)+'" text-anchor="end">'+v+'</text>';});
+for(var h=0;h<=24;h+=3){s+='<text class="ax" x="'+X(h*60)+'" y="'+(H-7)+'" text-anchor="middle">'+h+'</text>';}
+d.lo.forEach(function(e){var a=Math.max(0,e.m-LOWBAND),b=Math.min(1440,e.m+LOWBAND);s+='<rect class="band" x="'+X(a)+'" y="'+mt+'" width="'+(X(b)-X(a))+'" height="'+(H-mt-mb)+'" rx="3"/>';});
+var leftCrowd=d.hi.concat(d.lo).some(function(e){return e.m<360&&Math.abs(e.v-TH)<50;});
+var rightCrowd=d.hi.concat(d.lo).some(function(e){return e.m>1080&&Math.abs(e.v-TH)<50;});
+var thRight=leftCrowd&&!rightCrowd;
+s+='<line class="th" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(TH)+'" y2="'+Y(TH)+'"/><text class="thl" x="'+(thRight?(W-mr-3):(ml+4))+'" y="'+(Y(TH)-5)+'" text-anchor="'+(thRight?"end":"start")+'">'+L.line250+'</text>';
+var pts=[];for(var m=0;m<=1440;m+=10){pts.push([X(m),Y(lvl(S.k,Math.min(m,1439)))]);}
+var path="M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L");
+s+='<path class="area" d="'+path+' L'+X(1440)+" "+Y(ymin)+" L"+X(0)+" "+Y(ymin)+' Z"/><path class="curve" d="'+path+'"/>';
+d.hi.concat(d.lo).forEach(function(e){var up=d.hi.indexOf(e)>=0;var x=X(e.m),y=Y(e.v);var anc=x>W-54?"end":(x<ml+30?"start":"middle");
+s+='<circle class="pt" cx="'+x+'" cy="'+y+'" r="3.6"/><text class="pl" x="'+x+'" y="'+(up?y-8.5:y+15.5)+'" text-anchor="'+anc+'">'+hhmm(e.m)+" "+e.v+'</text>';});
+var cx=X(S.tm),cy=Y(lvl(S.k,S.tm));
+s+='<line class="cur" x1="'+cx+'" x2="'+cx+'" y1="'+mt+'" y2="'+(H-mb)+'"/><circle class="curhalo" cx="'+cx+'" cy="'+cy+'" r="9"/><circle class="curdot" cx="'+cx+'" cy="'+cy+'" r="4.8"/></svg>';return s;}
+
+function renderEvents(){var d=D[S.k],L=t();var all=[];d.hi.forEach(function(e){all.push({m:e.m,v:e.v,t:"H"});});d.lo.forEach(function(e){all.push({m:e.m,v:e.v,t:"L"});});all.sort(function(a,b){return a.m-b.m;});
+var win=windows(S.k,function(v){return v>=TH;});var html="";
+all.forEach(function(e){var note="";
+if(e.t==="H"){var w=win.filter(function(r){return r[0]<=e.m&&e.m<=r[1];})[0];note=w?L.afloatWin(hhmm(w[0]),hhmm(Math.min(w[1],1439))):L.noAfloat;}
+else{note=L.walkAround(hhmm(Math.max(0,e.m-LOWBAND)),hhmm(Math.min(1439,e.m+LOWBAND)));}
+html+='<div class="ev"><span class="pill '+e.t+'">'+(e.t==="H"?L.high:L.low)+'</span><div class="t">'+hhmm(e.m)+'<span>'+e.v+' cm</span></div><p>'+note+'</p></div>';});
+$("events").innerHTML=html;}
+
+
+function skyBand(m){var h=m/60;
+if(h<5)return{a:"#040b16",b:"#0e203d",c:"#1c3b66",m1:"#0c2038",m2:"#081629",m3:"#06111e",sea:"#0c2c4a",sea2:"#051523",star:1,glow:"#88b6eb",rim:"#5278a8"};
+if(h<7.5)return{a:"#2c3c72",b:"#906c8e",c:"#f5ac82",m1:"#62587e",m2:"#44446b",m3:"#2c3252",sea:"#446587",sea2:"#19344c",star:0,glow:"#ffd7a6",rim:"#f4b68c"};
+if(h<16)return{a:"#2a81c4",b:"#78bee4",c:"#dff2fb",m1:"#88b2c7",m2:"#56849d",m3:"#36627a",sea:"#2d8ab3",sea2:"#125274",star:0,glow:"#fff7d6",rim:"#cbe9f7"};
+if(h<18.5)return{a:"#3e4282",b:"#a96582",c:"#f7a86b",m1:"#746088",m2:"#4f4975",m3:"#32335e",sea:"#416192",sea2:"#1e3860",star:0,glow:"#ffc285",rim:"#f09e6c"};
+return{a:"#040b16",b:"#0e203d",c:"#1c3b66",m1:"#0c2038",m2:"#081629",m3:"#06111e",sea:"#0c2c4a",sea2:"#051523",star:1,glow:"#88b6eb",rim:"#5278a8"};}
+var GLINTS=[[26,174,24,1],[86,192,32,.85],[152,169,20,.9],[236,181,28,.9],[294,173,22,.8],[322,197,24,.7],[56,212,26,.7],[262,206,30,.75],[198,163,18,.8],[118,199,22,.8]];
+function toriiG(){return'<g>'
+// Ryobu-torii flanking side pillars (hikae-bashira) & connecting struts (nuki)
++'<rect x="129" y="164" width="46" height="5" rx="1" fill="#a82f1b"/><rect x="185" y="164" width="46" height="5" rx="1" fill="#a82f1b"/>'
++'<rect x="129" y="191" width="46" height="4.5" rx="1" fill="#9a2b19"/><rect x="185" y="191" width="46" height="4.5" rx="1" fill="#9a2b19"/>'
++'<path d="M132 213 L133 158 H138.5 L139 213Z" fill="#c73c24"/><path d="M167 213 L167.5 158 H173 L174 213Z" fill="#c73c24"/>'
++'<path d="M186 213 L187 158 H192.5 L193 213Z" fill="#c73c24"/><path d="M221 213 L221.5 158 H227 L228 213Z" fill="#c73c24"/>'
++'<rect x="131" y="203" width="9" height="10" rx="1.5" fill="#241917"/><rect x="166" y="203" width="9" height="10" rx="1.5" fill="#241917"/>'
++'<rect x="185" y="203" width="9" height="10" rx="1.5" fill="#241917"/><rect x="220" y="203" width="9" height="10" rx="1.5" fill="#241917"/>'
+// Main pillars (shubashira) with subtle cylindrical shading & dark nemaki bases
++'<path d="M145 215 L148.5 116 H159.5 L161 215Z" fill="url(#vp)"/><path d="M199 215 L200.5 116 H211.5 L215 215Z" fill="url(#vp)"/>'
++'<path d="M145 215 L148.5 116 H151.5 L149 215Z" fill="#fff" opacity=".16"/><path d="M199 215 L200.5 116 H203.5 L202 215Z" fill="#fff" opacity=".16"/>'
++'<rect x="143.5" y="201" width="19" height="14" rx="2" fill="#231817"/><rect x="197.5" y="201" width="19" height="14" rx="2" fill="#231817"/>'
++'<rect x="143.5" y="201" width="19" height="2" fill="#fff" opacity=".08"/><rect x="197.5" y="201" width="19" height="2" fill="#fff" opacity=".08"/>'
+// Nuki crossbeam + kusabi wedges
++'<rect x="125" y="138" width="110" height="8.5" rx="1" fill="#be351f"/><rect x="125" y="145" width="110" height="2" fill="#000" opacity=".24"/>'
++'<rect x="146" y="135" width="16" height="3.5" rx=".8" fill="#221918"/><rect x="198" y="135" width="16" height="3.5" rx=".8" fill="#221918"/>'
+// Gakuzuka plaque with gold trim
++'<rect x="171" y="118" width="18" height="20" rx="1" fill="#181616"/><rect x="172.8" y="119.8" width="14.4" height="16.4" fill="none" stroke="#dfb95d" stroke-width="1.1"/>'
++'<line x1="180" y1="123" x2="180" y2="133" stroke="#dfb95d" stroke-opacity=".55" stroke-width="1.2"/>'
+// Shimaki & Kasagi curved roof
++'<path d="M108 109 Q180 123 252 109 V118 Q180 132 108 118Z" fill="#e0482d"/>'
++'<path d="M108 116 Q180 130 252 116 V118.5 Q180 132.5 108 118.5Z" fill="#000" opacity=".18"/>'
++'<path d="M89 94 Q180 113 271 94 Q275 92 273 99 Q271 105 264 106 Q180 124 96 106 Q89 105 87 99 Q85 92 89 94Z" fill="#231e1c"/>'
++'<path d="M90 95.2 Q180 113.5 270 95.2" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.1"/>'
++'</g>';}
+function heroSVG(v){var c=skyBand(S.tm),L=t();var m=S.tm,h=m/60;
+var sandTop=v<=150?162+(Math.max(-30,v)+30)/180*25:Math.min(310,187+(v-150)/70*123);
+var depth=v>250?Math.min(34,(v-250)/125*34):0;var wl=187-depth;
+var day=(h>=6&&h<18);var frac=day?(h-6)/12:(((h>=18)?h-18:h+6))/12;
+var bx=34+frac*292,by=110-Math.sin(Math.PI*frac)*72;
+var body=day
+  ?'<circle cx="'+bx+'" cy="'+by+'" r="62" fill="url(#gl)"/><circle cx="'+bx+'" cy="'+by+'" r="12.5" fill="#fff9de"/><circle cx="'+bx+'" cy="'+by+'" r="15" fill="#fff9de" opacity=".28"/>'
+  :'<circle cx="'+bx+'" cy="'+by+'" r="44" fill="url(#gl)" opacity=".78"/><circle cx="'+bx+'" cy="'+by+'" r="9.5" fill="#f4f1de"/><circle cx="'+(bx-2.5)+'" cy="'+(by-2)+'" r="2" fill="#d9d5bc" opacity=".45"/><circle cx="'+(bx+3)+'" cy="'+(by+2.5)+'" r="1.4" fill="#d9d5bc" opacity=".35"/>';
+var star="";if(c.star){[[26,28],[68,54],[118,22],[168,62],[204,34],[248,50],[296,74],[332,64],[92,88],[18,104],[144,44],[266,92]].forEach(function(p,i){star+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i%4===0?1.35:.95)+'" fill="#fff" opacity="'+(i%2?.5:.85)+'"/>';});}
+var clouds=day?'<g fill="#fff" opacity="'+(h>=7.5&&h<16?.16:.1)+'"><ellipse cx="78" cy="64" rx="46" ry="7"/><ellipse cx="272" cy="48" rx="42" ry="6"/><ellipse cx="176" cy="82" rx="34" ry="4.5"/></g>':'';
+var s='<svg viewBox="0 0 360 380" role="img" aria-label="Illustration of the torii at '+Math.round(v)+' cm"><defs>'
++'<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c.a+'"/><stop offset=".36" stop-color="'+c.b+'"/><stop offset=".68" stop-color="'+c.c+'"/></linearGradient>'
++'<linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c.sea+'"/><stop offset="1" stop-color="'+c.sea2+'"/></linearGradient>'
++'<linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b489"/><stop offset=".12" stop-color="#e4d5b6"/><stop offset=".38" stop-color="#c7b288"/><stop offset="1" stop-color="#837351"/></linearGradient>'
++'<linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="'+c.glow+'" stop-opacity=".42"/></linearGradient>'
++'<linearGradient id="vp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eb5436"/><stop offset=".55" stop-color="#d84228"/><stop offset="1" stop-color="#a82c18"/></linearGradient>'
++'<radialGradient id="gl"><stop offset="0" stop-color="'+c.glow+'" stop-opacity=".95"/><stop offset=".45" stop-color="'+c.glow+'" stop-opacity=".32"/><stop offset="1" stop-color="'+c.glow+'" stop-opacity="0"/></radialGradient></defs>'
++'<rect width="360" height="380" fill="url(#sk)"/>'+star+clouds+body
+// Distant Miyajima ridges & Mount Misen
++'<path d="M-4 152 L32 138 L66 144 L98 129 L126 138 L156 127 L194 140 V156 H-4Z" fill="'+c.m1+'"/>'
++'<path d="M96 156 L142 126 L192 98 L226 66 L248 53 L263 63 L285 83 L314 106 L342 122 L364 128 V158 H96Z" fill="'+c.m2+'"/>'
++'<path d="M248 53 L263 63 L285 83 L268 78 L252 68Z" fill="'+c.rim+'" opacity=".2"/>'
++'<path d="M226 66 L248 53 L263 63 L252 78 L238 96 L220 84Z" fill="#fff" opacity=".06"/>'
++'<path d="M-4 164 L40 150 L84 158 L132 146 L190 158 L250 148 L310 160 L364 152 V170 H-4Z" fill="'+c.m3+'"/>'
++'<rect y="146" width="360" height="28" fill="url(#hz)"/>'
+// Sea base
++'<rect y="164" width="360" height="216" fill="url(#se)"/>';
+// Sun or moon reflection shimmer ripples on water
+var sh='';[0,1,2,3,4,5].forEach(function(i){var w=26-i*3.2,y=168+i*9.5,op=((day?.46:.3)*(1-i*.14)).toFixed(2);sh+='<rect x="'+(bx-w/2+(i%2?2:-2)).toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="1.8" rx=".9" fill="'+c.glow+'" opacity="'+op+'"/>';});
+s+=sh;
+GLINTS.forEach(function(g){s+='<rect x="'+g[0]+'" y="'+g[1]+'" width="'+g[2]+'" height="1.5" rx=".75" fill="#fff" opacity="'+((day?.36:.18)*g[3]).toFixed(2)+'"/>';});
+// Torii + reflection
+s+='<g transform="translate(0,-28)"><g opacity="'+(day?.2:.24)+'" transform="translate(0,430) scale(1,-1)">'+toriiG()+'</g>'
++'<g fill="'+c.sea2+'" opacity=".5"><rect x="86" y="220" width="188" height="1.6" rx=".8"/><rect x="108" y="230" width="154" height="1.6" rx=".8"/><rect x="96" y="241" width="178" height="1.6" rx=".8"/><rect x="118" y="254" width="134" height="1.6" rx=".8"/></g>'
++toriiG()+'</g>';
+// Rising water overlay when tide > 250cm
+if(depth>0){s+='<rect x="0" y="'+wl+'" width="360" height="'+(380-wl)+'" fill="'+c.sea2+'" opacity=".76"/><path d="M0 '+wl+' q30 -2.6 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#fff" stroke-opacity=".44" stroke-width="1.3"/>';}
+// Exposed sand flat when tide recedes
+var sd='M0 '+(sandTop+7)+' Q90 '+(sandTop-7)+' 180 '+sandTop+' T360 '+(sandTop+3)+' V380 H0Z';
+s+='<path d="'+sd+'" fill="url(#sd)"/>';
+if(sandTop<300){
+  // Subtle wet-sand reflection near waterline & shadow under torii bases
+  s+='<path d="M0 '+(sandTop+7)+' Q90 '+(sandTop-7)+' 180 '+sandTop+' T360 '+(sandTop+3)+' L360 '+(sandTop+16)+' Q270 '+(sandTop+14)+' 180 '+(sandTop+13)+' T0 '+(sandTop+19)+'Z" fill="'+c.sea+'" opacity=".16"/>'
+  +'<ellipse cx="153" cy="188" rx="22" ry="3.2" fill="#463a24" opacity=".28"/><ellipse cx="207" cy="188" rx="22" ry="3.2" fill="#463a24" opacity=".28"/>'
+  +'<path d="M0 '+(sandTop+7)+' Q90 '+(sandTop-7)+' 180 '+sandTop+' T360 '+(sandTop+3)+'" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="1.8"/>'
+  +'<g fill="none" stroke="#6a5a3c" stroke-opacity=".24" stroke-width="1"><path d="M12 '+(sandTop+22)+' q30 -4.5 60 0 t60 0"/><path d="M172 '+(sandTop+29)+' q30 -4.5 60 0 t60 0 t60 0"/><path d="M42 '+(sandTop+42)+' q30 -4.5 60 0 t60 0"/></g>';
+}
+s+='</svg><span class="cap">'+L.illus+'</span>';return s;}
+var heroLv=null,heroRaf=0;
+function drawHero(v){$("hero").innerHTML=heroSVG(v);}
+function tweenHero(){var target=lvl(S.k,S.tm);var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+cancelAnimationFrame(heroRaf);if(heroLv===null||reduce||Math.abs(target-heroLv)<1){heroLv=target;drawHero(target);return;}
+var from=heroLv,t0=performance.now(),dur=280;
+(function step(now){var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);heroLv=from+(target-from)*e;drawHero(heroLv);if(p<1)heroRaf=requestAnimationFrame(step);})(t0);}
+function renderStatus(){var L=t(),d=D[S.k];var v=Math.round(lvl(S.k,S.tm));
+$("tm").value=S.tm;$("tmout").textContent=hhmm(S.tm);
+$("nowbtn").hidden=!isToday();
+$("lvlnum").textContent=v;$("lvlunit").textContent=L.level;
+var up=lvl(S.k,Math.min(1439,S.tm+15))-lvl(S.k,Math.max(0,S.tm-15));$("trend").textContent=(up>=0?"↑ "+L.rising:"↓ "+L.falling);
+var near=d.lo.filter(function(e){return Math.abs(e.m-S.tm)<=LOWBAND;})[0];
+var mood=$("mood");mood.className="mood";
+if(v>=TH){mood.classList.add("afloat");$("moodtxt").textContent=L.moodAfloat;$("headline").textContent=L.hAfloat;$("sub").textContent=L.sAfloat(v);}
+else if(near){mood.classList.add("walk");$("moodtxt").textContent=L.moodWalk;$("headline").textContent=L.hWalk;$("sub").textContent=L.sWalk(hhmm(near.m),near.v);}
+else{var nx=extremes(S.k).filter(function(e){return e.m>S.tm;})[0];mood.classList.add("moving");$("moodtxt").textContent=L.moodMoving;$("headline").textContent=L.hMoving;$("sub").textContent=nx?L.sMoving(up>=0,hhmm(nx.m),nx.v,nx.t):"";}
+$("chart").innerHTML=chartSVG();tweenHero();}
+
+function renderAll(){renderStatic();renderDays();renderEvents();renderStatus();}
+function defaultTime(){if(isToday())return Math.max(300,Math.min(1260,Math.round(todayInfo.min/10)*10));return 600;}
+function setDay(k){S.k=k;S.tm=defaultTime();renderAll();}
+
+function start(saved){S.k=pickStart();S.tm=defaultTime();
+if(saved&&D[saved.k]){S.k=saved.k;S.tm=saved.tm||S.tm;}
+try{var l=saved&&saved.lang||localStorage.getItem("miyajima-lang");if(l==="ja"||l==="en")S.lang=l;else if((navigator.language||"").slice(0,2)==="ja")S.lang="ja";}catch(e){if((navigator.language||"").slice(0,2)==="ja")S.lang="ja";}
+renderAll();
+$("days").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)setDay(b.getAttribute("data-k"));});
+$("prev").addEventListener("click",function(){var i=idx(S.k);if(i>0)setDay(KEYS[i-1]);});
+$("next").addEventListener("click",function(){var i=idx(S.k);if(i<KEYS.length-1)setDay(KEYS[i+1]);});
+$("tm").addEventListener("input",function(e){S.tm=+e.target.value;renderStatus();});
+$("nowbtn").addEventListener("click",function(){S.tm=defaultTime();renderStatus();});
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){S.lang=b.getAttribute("data-lang");try{localStorage.setItem("miyajima-lang",S.lang);}catch(e){}renderAll();});});
+}
+start(null);
+})();
+</script>
+</body>
+</html>
