@@ -4,209 +4,327 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Miyajimap</title>
-<meta name="claude:search" content="A phone-sized tide guide for Miyajima and the Itsukushima Shrine torii in Hiroshima. An illustrated torii rises and sinks with the tide as you pick a day and time of visit. Shows high and low tide times, a tide chart, and basic ferry and fee info. English and Japanese. Also called a tide table or tide timetable.">
+<meta name="theme-color" content="#0b1d26">
 <style>
-:root{--bg:#f5f0e6;--card:#fff;--ink:#1e2a33;--muted:#5f6b76;--line:#e3d9c6;--sea:#1b6a8a;--vermilion:#c4301c;--sand:#e8dcc2;--wash:#faf6ee;
---font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;--mincho:"Hiragino Mincho ProN","Noto Serif JP","Yu Mincho","Iowan Old Style",Georgia,serif;color-scheme:light}
-*{box-sizing:border-box}
-html{font-size:12px;scroll-behavior:smooth;scroll-padding-top:104px}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
-body{padding:0 0 max(2.125rem,env(safe-area-inset-bottom))}
-button,summary{font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform 150ms cubic-bezier(.23,1,.32,1),background-color 150ms ease,border-color 150ms ease,color 150ms ease}
-button:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){.chip:hover,.step:hover,.nowbtn:hover{border-color:#b9ab8f}.nav a:hover{color:var(--vermilion)}.lang button:hover{color:var(--ink)}}
-button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2.5px solid var(--sea);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-property:background-color,color,opacity!important}button:active{transform:none!important}}
-a{color:var(--sea)}
-.mast{position:sticky;top:0;z-index:20;background:#fffdf8;border-bottom:1px solid var(--line)}
-.mast-in{max-width:693px;margin:0 auto;padding:max(0.5625rem,env(safe-area-inset-top)) 1rem 0;display:flex;justify-content:space-between;align-items:center;gap:0.75rem}
-.logo{display:flex;align-items:baseline;gap:0.5rem;text-decoration:none;color:var(--ink)}
-.logo b{font-family:var(--mincho);font-size:1.312rem;letter-spacing:.04em;font-weight:700}.logo span{font-size:0.75rem;color:var(--muted)}
-.logo i{display:inline-block;width:0.5625rem;height:0.5625rem;background:var(--vermilion);border-radius:1px;transform:translateY(-1px)}
-.lang{display:flex;border:1px solid var(--line);border-radius:0.375rem;overflow:hidden;flex:none}
-.lang button{border:0;background:#fff;color:var(--muted);font-weight:600;font-size:0.75rem;padding:0.375rem 0.6875rem;cursor:pointer}
-.lang button+button{border-left:1px solid var(--line)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.nav{max-width:693px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:4px 0.625rem 0;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;padding:0.5625rem 0.625rem 0.625rem;font-size:0.8438rem;font-weight:600;color:#3d4a55;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
-.nav a:active{color:var(--vermilion);border-bottom-color:var(--vermilion)}
-.wrap{max-width:693px;margin:0 auto;padding:1rem 1rem 0;display:flex;flex-direction:column;gap:0.875rem}
-.crumb{margin:0;font-size:0.75rem;color:var(--muted)}
-h1{margin:2px 0 0;font-family:var(--mincho);font-size:1.688rem;line-height:1.22;font-weight:700}
-.lead{margin:0.375rem 0 0;font-size:0.875rem;line-height:1.65;color:#3d4a55}
-.sec-h{margin:0.875rem 0 0;padding-left:0.6875rem;border-left:4px solid var(--vermilion);font-family:var(--mincho);font-size:1.312rem;line-height:1.25;font-weight:700}
-.days{display:flex;gap:0.375rem;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -1rem;padding:2px 1rem 4px;scrollbar-width:none}
-.days::-webkit-scrollbar{display:none}
-.daybar{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem}
-.daybar h2{margin:0;font-size:0.9375rem;font-weight:700}
-.step{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0.375rem;width:2.375rem;height:2.125rem;font-size:1.125rem;line-height:1;display:grid;place-items:center;cursor:pointer}
-.step:disabled{opacity:.3;cursor:default;transform:none}
-.chip{flex:none;scroll-snap-align:center;min-width:3.375rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0.375rem;padding:0.4375rem 0.5rem;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
-.chip small{font-size:0.6562rem;color:var(--muted);white-space:nowrap}
-.chip b{font-size:1.062rem;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
-.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}.chip[aria-pressed="true"] small{color:#cfd6dc}
-.chip.today b::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--vermilion);margin:3px auto 0}
-.hero{border-radius:0.5rem 0.5rem 0 0;overflow:hidden;position:relative;background:#0d1f2d;border:1px solid var(--line);border-bottom:0}
-.hero svg{display:block;width:100%;height:auto}
-.cap{position:absolute;right:0.5rem;top:0.5rem;font-size:0.625rem;line-height:1.2;padding:3px 0.4375rem;border-radius:4px;background:rgba(255,255,255,.82);color:#41505b}
-.over{background:#fff;border:1px solid var(--line);border-top:3px solid var(--vermilion);border-radius:0 0 0.5rem 0.5rem;padding:0.875rem 1rem 0.9375rem}
-.mood{display:inline-flex;align-items:center;gap:0.4375rem;margin:0;font-size:0.75rem;font-weight:700;color:var(--sea);border:1px solid #bcd7e2;background:#eef6f9;padding:3px 0.5625rem;border-radius:4px}
-.mood.walk{color:#7a5a1e;border-color:#e2cf9f;background:#faf2de}.mood.moving{color:#46525c;border-color:var(--line);background:var(--wash)}
-.dot{width:0.375rem;height:0.375rem;border-radius:50%;background:currentColor}
-.over .headline,.headline{margin:0.5rem 0 0;font-family:var(--mincho);font-size:clamp(1.188rem,5.2vw,1.375rem);line-height:1.3;font-weight:700;text-wrap:balance}
-.lvl{display:flex;align-items:baseline;gap:0.4375rem;margin-top:0.375rem;font-variant-numeric:tabular-nums}
-.lvl b{font-size:2.5rem;line-height:1;font-weight:700}.lvl span{font-size:0.8438rem;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:0.5rem;padding:0.9375rem 1rem}
-.ctl .sub,.sub{margin:0;font-size:0.875rem;line-height:1.65;color:#3d4a55}
-.slider{margin-top:0.75rem;padding-top:0.6875rem;border-top:1px solid var(--line)}
-.slider label{display:flex;justify-content:space-between;align-items:center;font-size:0.8125rem;font-weight:700;margin-bottom:4px}
-.slider output{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
-.nowbtn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0.3125rem;font-size:0.75rem;font-weight:700;padding:4px 0.625rem;margin-left:0.5rem;cursor:pointer}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2.125rem;background:transparent;margin:0;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:0.3125rem;border-radius:3px;background:linear-gradient(90deg,#9cc3d3,var(--sea))}
-input[type=range]::-moz-range-track{height:0.3125rem;border-radius:3px;background:linear-gradient(90deg,#9cc3d3,var(--sea))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:2px solid var(--sea);margin-top:-9.5px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-input[type=range]::-moz-range-thumb{width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:2px solid var(--sea);box-shadow:0 1px 4px rgba(0,0,0,.25)}
-h3{margin:0 0 0.625rem;font-size:0.875rem;font-weight:700}
-svg.ch{width:100%;max-width:440px;height:auto;display:block;overflow:visible;margin:0 auto}
-.g{stroke:#ece4d3;stroke-width:1}.ax{fill:#6b7782;font:10.5px var(--font);font-variant-numeric:tabular-nums}
-.curve{fill:none;stroke:var(--sea);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.area{fill:url(#ga)}
-.band{fill:rgba(214,190,130,.22)}.th{stroke:var(--vermilion);stroke-width:1.2;stroke-dasharray:3 4}.thl{fill:var(--vermilion);font:700 10px var(--font);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.pt{fill:#fff;stroke:var(--sea);stroke-width:2}.pl{fill:var(--ink);font:700 10.5px var(--font);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.cur{stroke:var(--vermilion);stroke-width:1.5}.curhalo{fill:var(--vermilion);opacity:.18}.curdot{fill:var(--vermilion);stroke:#fff;stroke-width:2.2}
-.ev{display:grid;grid-template-columns:auto 1fr;gap:3px 0.75rem;padding:0.75rem 0;border-top:1px solid var(--line)}
-.ev:first-of-type{border-top:0;padding-top:2px}.ev:last-of-type{padding-bottom:2px}
-.pill{grid-row:span 2;align-self:start;font-size:0.75rem;font-weight:700;border-radius:4px;padding:0.3125rem 0;width:2.875rem;text-align:center;margin-top:2px}
-.pill.H{background:#eef6f9;color:var(--sea);border:1px solid #bcd7e2}.pill.L{background:#faf2de;color:#7a5a1e;border:1px solid #e2cf9f}
-.ev .t{font-size:1.125rem;font-weight:700;font-variant-numeric:tabular-nums}.ev .t span{font-weight:500;color:var(--muted);font-size:0.8125rem;margin-left:0.5rem}
-.ev p{margin:0;font-size:0.8125rem;line-height:1.55;color:var(--muted)}
-.news h3{margin:0 0 2px;font-family:var(--mincho);font-size:1.062rem}.news .ns{font-size:0.75rem;color:var(--muted);margin:0 0 4px}.news ul{list-style:none;margin:0;padding:0}.news li{padding:0.625rem 0;border-top:1px solid var(--line);font-size:0.875rem;line-height:1.5}.news li:first-child{border-top:0}.news a{color:var(--ink);text-decoration:none;font-weight:600}.news a:hover{text-decoration:underline}.news time{display:block;font-size:0.75rem;color:var(--muted);font-weight:400}
-.art{display:block;width:100%;height:5.75rem;border-radius:0.375rem;margin:0 0 0.75rem}
-.guide{display:flex;flex-direction:column;gap:0.625rem}
-.guide .foot{margin:2px 2px 0}
-.glance{margin:0 0 2px;border:1px solid var(--line);border-radius:0.375rem;background:var(--wash);display:grid;grid-template-columns:auto 1fr}
-.glance dt,.glance dd{margin:0;padding:0.5rem 0.625rem;font-size:0.8125rem;line-height:1.45;border-top:1px solid var(--line)}
-.glance dt:first-of-type,.glance dt:first-of-type+dd{border-top:0}
-.glance dt{font-weight:700;color:#3d4a55;background:#f1eadb;white-space:nowrap}
-.notice{margin:0.75rem 0 0;padding:0.5625rem 0.6875rem;font-size:0.8125rem;line-height:1.55;background:#fff6dc;border:1px solid #ecd99b;border-radius:0.375rem;color:#5b4a14}
-.facts li b{font-weight:700}
-.ph{margin:0.625rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column}
-.ph li{display:grid;gap:1px;padding:0.5625rem 0;border-top:1px solid var(--line)}
-.ph li:first-child{border-top:0}
-.ph .jp{font-size:1.062rem;font-weight:700}
-.ph .ro{font-size:0.8125rem;color:var(--sea)}
-.ph .me{font-size:0.8125rem;color:var(--muted)}
-.sh{margin:1rem 0 0;font-size:0.875rem;font-weight:700}
-.facts{margin:0.75rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0.5625rem}
-.facts li{font-size:0.875rem;line-height:1.65;padding-left:0.875rem;position:relative;color:#2b3740}
-.facts li::before{content:"";position:absolute;left:0;top:.7em;width:0.3125rem;height:0.3125rem;background:var(--vermilion)}
-.note{font-size:0.75rem;line-height:1.55;color:var(--muted);margin:0.375rem 2px 0}
-.foot{font-size:0.7188rem;line-height:1.7;color:#6b7782;margin:2px 2px 0}
+:root{
+--ink:#0b1d26;--ink2:#132c38;--paper:#ffffff;--wash:#f4f6f7;--text:#14212a;--muted:#5d6b74;--line:#e3e8eb;--line-d:rgba(255,255,255,.14);
+--red:#e0442b;--sea:#3f9fd0;--sea-d:#2a7fae;--sand:#d8b26e;--night:rgba(255,255,255,.06);
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
+--wrap:1180px;--gut:clamp(18px,5vw,40px);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:99}.skip:focus{left:8px}
 
-/* --- Miyajima photo theme --- */
-:root{--bg:#e9eef0;--navy:#12354a}
-html,body{background:#e9eef0}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(233,238,240,.18),rgba(233,238,240,.40)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Seto_Inland_Sea.jpg?width=2000") center/cover no-repeat}
-.mast{background:linear-gradient(180deg,#12354a,#1b4d66);border-bottom:3px solid var(--vermilion)}
-.logo,.logo b{color:#fff}.logo span{color:#c7dbe4}
-.nav a{color:#e3eef3}.nav a:active{color:#fff;border-bottom-color:#fff}
-@media (hover:hover) and (pointer:fine){.nav a:hover{color:#ffd9c9}}
-.lang{border-color:#4a6f84}.lang button{background:transparent;color:#c7dbe4}.lang button+button{border-left-color:#4a6f84}.lang button[aria-pressed="true"]{background:#fff;color:#12354a}
-.card,.over{background:rgba(255,255,255,.90);backdrop-filter:blur(2px)}
-.card{border-color:#cdd9de;box-shadow:0 1px 6px rgba(18,53,74,.08)}
-.sec-h{color:var(--navy);border-left-color:var(--vermilion)}
-h1{color:var(--navy)}
-.photo{margin:0;border-radius:0.5rem;overflow:hidden;position:relative;border:1px solid #cdd9de;background:#12354a}
-.photo img{display:block;width:100%;height:11rem;object-fit:cover}
-.photo.top img{height:14rem;object-position:50% 20%}
-.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 0.625rem 0.375rem;font-size:0.625rem;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.gd .photo{margin:0 0 0.75rem}
-.hero{max-width:100%;background:#0d1f2d}
-.hero svg{max-width:250px;margin:0 auto}
-.credits{font-size:0.6875rem;line-height:1.6;color:#4d5d68;margin:2px 2px 0}
-.credits a{color:#1b6a8a}
-.photo.top img{height:15rem;filter:brightness(.78)}
-.ttl{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:0 1rem;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65)}
-.ttl .crumb{color:#fff;opacity:.9}.ttl h1{color:#fff;font-size:1.9rem;margin:4px 0 0}.ttl .lead{color:#fff;margin:0.5rem 0 0;max-width:30em}
-html{background:#e9eef0}body{background:transparent!important}
-.photo img{height:auto;max-height:22rem;object-fit:contain;background:#12354a}
-.photo.top img{height:15rem;object-fit:cover}
-/* --- editorial (no boxed cards) --- */
-.wrap{background:rgba(255,255,255,.94);max-width:720px;margin:0 auto;padding:1.25rem 1.25rem 1.5rem;gap:1.25rem;box-shadow:0 0 40px rgba(18,53,74,.15)}
-.card,.over,.news{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;border-radius:0!important;padding:0!important}
-.over{border-top:0!important;padding:0.75rem 0 0!important}
-.card h3,.news h3{font-family:var(--mincho);font-size:1.062rem;border-bottom:1px solid #d5dde1;padding-bottom:0.375rem;margin-bottom:0.625rem}
-.sec-h{border-left:0;padding:0 0 0.375rem;margin-top:1.5rem;font-size:1.625rem;border-bottom:2px solid var(--vermilion);display:block}
-.photo,.hero{border-radius:0!important;border:0!important}
-.photo.top{margin:-1.25rem -1.25rem 0}
-.photo img{max-height:26rem}
-.photo.top img{height:17rem}
-.gd .photo{margin:0 0 0.875rem}
-.glance{border-radius:0;border-left:0;border-right:0;background:none}
-.glance dt{background:none}
-.notice{border-radius:0;border-width:0 0 0 3px;background:#fbf6e6}
-.chip,.step,.nowbtn{border-radius:2px}
-.mood{border-radius:2px}
-.hero{margin-top:0.25rem}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:30;color:#fff;transition:background-color .25s ease,box-shadow .25s ease}
+.top.solid{background:rgba(11,29,38,.92);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line-d)}
+.top-in{max-width:var(--wrap);margin:0 auto;padding:max(10px,env(safe-area-inset-top)) var(--gut) 10px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.brand i{width:9px;height:9px;background:var(--red);border-radius:1px}
+.brand span{font-weight:500;font-size:12px;opacity:.7}
+.nav{display:none;gap:22px;margin-left:auto;font-size:13px}
+.nav a{text-decoration:none;opacity:.82}.nav a:hover{opacity:1}
+.lang{display:flex;margin-left:auto;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px}
+.lang button{border:0;background:none;color:#fff;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;min-height:32px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+@media(min-width:880px){.nav{display:flex}.lang{margin-left:8px}}
+
+/* hero */
+.hero{position:relative;min-height:min(86svh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--ink);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,29,38,.55) 0%,rgba(11,29,38,0) 26%,rgba(11,29,38,.1) 50%,rgba(11,29,38,.92) 92%,var(--ink) 100%)}
+.hero-in{position:relative;z-index:1;width:100%;max-width:var(--wrap);margin:0 auto;padding:120px var(--gut) 34px}
+.eyebrow{margin:0 0 12px;font-size:13px;opacity:.85}
+.hero h1{margin:0;font-size:clamp(36px,9.6vw,76px);line-height:1.02;font-weight:700;letter-spacing:-.035em;max-width:11ch}
+.hero .lead{margin:16px 0 0;max-width:34em;font-size:15px;line-height:1.55;opacity:.86}
+.live{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px 8px 12px;border-radius:999px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13px;font-variant-numeric:tabular-nums}
+.live b{font-weight:700}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(224,68,43,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(224,68,43,0)}100%{box-shadow:0 0 0 0 rgba(224,68,43,0)}}
+.credit{position:absolute;right:var(--gut);bottom:10px;z-index:1;font-size:10px;opacity:.55;color:#fff;max-width:60%;text-align:right}
+
+/* answer band */
+.band{background:var(--ink);color:#fff;padding:6px 0 56px}
+.daybar{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line-d);padding-bottom:6px}
+.daybar h2{margin:0 auto 0 0;font-size:20px;font-weight:700;letter-spacing:-.015em}
+.icon{width:44px;height:44px;border:0;background:none;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.icon:disabled{opacity:.25;cursor:default}
+.todaybtn{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:999px;font-size:12px;font-weight:600;padding:0 14px;height:32px}
+.todaybtn[hidden]{display:none}
+.days{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(var(--gut)*-1);padding:8px var(--gut) 2px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:center;width:46px;min-height:52px;border:0;background:none;color:rgba(255,255,255,.62);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0}
+.chip small{font-size:10px;letter-spacing:.02em;white-space:nowrap}
+.chip b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.chip.today b{color:#fff}.chip.today small::after{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--red);margin-left:3px;vertical-align:2px}
+.chip[aria-pressed="true"]{background:#fff;color:var(--ink)}.chip[aria-pressed="true"] b{color:var(--ink)}
+.note{margin:8px 0 0;font-size:12px;opacity:.7}
+.answers{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:26px}
+.ans{padding:20px 0;border-top:1px solid var(--line-d)}
+.ans:first-child{border-top:0;padding-top:4px}
+.ans .k{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;opacity:.9}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.f{background:var(--sea)}.dot.w{background:var(--sand)}.dot.n{background:rgba(255,255,255,.25)}
+.ans .v{margin:6px 0 0;font-size:clamp(40px,11vw,64px);line-height:1;font-weight:300;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.ans .v small{display:block;margin-top:8px;font-size:17px;font-weight:500;letter-spacing:-.01em;opacity:.8}
+.ans .v.none{font-size:clamp(30px,8vw,44px);opacity:.75}
+.ans .d{margin:10px 0 0;font-size:13px;line-height:1.5;opacity:.7;max-width:34em}
+@media(min-width:760px){.answers{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}.ans{border-top:0;padding-top:4px}.ans+.ans{border-left:1px solid var(--line-d);padding-left:48px}}
+.tl{margin-top:28px}
+.tl-bar{position:relative;height:44px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden}
+.tl-bar span{position:absolute;top:0;bottom:0}
+.tl-bar .n{background:rgba(0,0,0,.32)}
+.tl-bar .f{background:var(--sea);top:8px;bottom:8px;border-radius:5px}
+.tl-bar .w{background:var(--sand);top:8px;bottom:8px;border-radius:5px}
+.tl-bar .now{width:2px;background:#fff;top:-2px;bottom:-2px;box-shadow:0 0 0 3px rgba(224,68,43,.5)}
+.tl-ax{position:relative;height:18px;margin-top:6px;font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
+.tl-ax span{position:absolute;transform:translateX(-50%)}.tl-ax span:first-child{transform:none}.tl-ax span:last-child{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:12px;opacity:.75}
+.legend span{display:flex;align-items:center;gap:6px}
+.sun{margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* light sections */
+section.s{padding:72px 0;border-top:1px solid var(--line)}
+section.s.wash{background:var(--wash);border-top:0}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:28px}
+.sh h2{margin:0;font-size:clamp(28px,6vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.sh p{margin:0;color:var(--muted);font-size:14px;max-width:36em}
+.see{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+@media(min-width:860px){.see{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#0d1f2d;aspect-ratio:4/3.4}
+.stage svg{display:block;width:100%;height:100%}
+.cap{position:absolute;right:10px;bottom:10px;font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.4);color:#fff}
+.state{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted);margin:0}
+.state .dot{width:8px;height:8px}
+.lvl{display:flex;align-items:baseline;gap:8px;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.lvl b{font-size:clamp(56px,14vw,88px);line-height:.95;font-weight:200;letter-spacing:-.045em}
+.lvl span{font-size:14px;color:var(--muted)}
+.headline{margin:14px 0 0;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.sub{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.slider{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.slider label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted)}
+.slider output{font-size:26px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nowbtn{margin-left:10px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:12px;font-weight:600;padding:0 12px;height:30px;vertical-align:4px}
+.nowbtn[hidden]{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:4px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--sand),var(--sea))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--sand),var(--sea))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:0;margin-top:-12px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 3px 10px rgba(0,0,0,.18)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 2px rgba(0,0,0,.2),0 3px 10px rgba(0,0,0,.18)}
+
+.tab{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media(min-width:860px){.tab{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:56px}}
+.chart h3,.evs h3{margin:0 0 14px;font-size:13px;font-weight:600;color:var(--muted)}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}
+.g{stroke:var(--line);stroke-width:1}.ax{fill:#8a979f;font:11px var(--sans);font-variant-numeric:tabular-nums}
+.curve{fill:none;stroke:var(--sea-d);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.area{fill:url(#ga)}
+.band-l{fill:rgba(216,178,110,.18)}.nightb{fill:rgba(11,29,38,.045)}
+.th{stroke:var(--red);stroke-width:1;stroke-dasharray:2 4}.thl{fill:var(--red);font:600 10.5px var(--sans);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.pt{fill:#fff;stroke:var(--sea-d);stroke-width:2}.pl{fill:var(--text);font:600 11px var(--sans);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.cur{stroke:var(--red);stroke-width:1.3}.curdot{fill:var(--red);stroke:#fff;stroke-width:2.2}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0;padding-top:0}
+.ev .ty{grid-row:span 2;font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;padding-top:6px}
+.ev .t{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ev .t span{font-size:13px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0}
+.ev p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+
+.week{display:flex;flex-direction:column}
+.wk{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 16px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:14px 0}
+.wk:last-child{border-bottom:1px solid var(--line)}
+.wk .dd{font-size:13px;color:var(--muted);line-height:1.2}.wk .dd b{display:block;font-size:20px;color:var(--text);font-weight:600;letter-spacing:-.02em}
+.wk .mini{position:relative;height:12px;border-radius:6px;background:var(--wash);overflow:hidden}
+.wk .mini span{position:absolute;top:0;bottom:0}.wk .mini .n{background:rgba(11,29,38,.08)}.wk .mini .f{background:var(--sea);top:2px;bottom:2px;border-radius:3px}.wk .mini .w{background:var(--sand);top:2px;bottom:2px;border-radius:3px}
+.wk .txt{grid-column:2;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;font-variant-numeric:tabular-nums}
+.wk .txt span{display:flex;align-items:center;gap:6px}.wk .txt .dot{width:7px;height:7px}
+.wk .txt em{font-style:normal;color:var(--muted)}
+.wk.sel .dd b{color:var(--red)}
+.best{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px;vertical-align:3px;letter-spacing:.02em}
+@media(min-width:760px){.wk{grid-template-columns:110px minmax(0,1fr) minmax(0,1.2fr)}.wk .txt{grid-column:3}}
+@media(hover:hover){.wk:hover .mini{outline:1px solid var(--line)}}
+
+/* news */
+.news h3{margin:0;font-size:clamp(22px,4vw,28px);font-weight:700;letter-spacing:-.02em}
+.news .ns{margin:6px 0 18px;color:var(--muted);font-size:13px}
+.news ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+@media(min-width:760px){.news ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}}
+.news li{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.news a{text-decoration:none;font-weight:600}.news a:hover{text-decoration:underline}
+.news time{display:block;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* plan */
+.gd{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:44px 0;border-top:1px solid var(--line)}
+.gd:first-child{border-top:0;padding-top:0}
+@media(min-width:860px){.gd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}.gd:nth-child(even) .ph{order:2}}
+.ph{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--wash);aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:12px;bottom:10px;font-size:10px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.ph.art{background:#eef2f3}
+.ph.art svg{width:100%;height:100%;display:block}
+.gd h3{margin:0;font-size:clamp(24px,4.6vw,32px);line-height:1.1;font-weight:700;letter-spacing:-.025em}
+.glance{margin:18px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--line)}
+.glance dt,.glance dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.45}
+.glance dt{font-weight:600;padding-right:18px;color:var(--muted);white-space:nowrap}
+.notice{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#fff6e8;color:#6b4a12;font-size:13px;line-height:1.55}
+.facts{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.facts li{position:relative;padding-left:16px;font-size:14px;line-height:1.6}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.phr{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.phr li{background:var(--wash);border-radius:12px;padding:12px 12px 11px;display:flex;flex-direction:column;gap:2px}
+.phr .jp{font-size:16px;font-weight:700;line-height:1.35}
+.phr .ro{font-size:12px;color:var(--sea-d)}
+.phr .me{font-size:12px;color:var(--muted)}
+.sub2{margin:22px 0 0;font-size:13px;font-weight:600;color:var(--muted)}
+.foot-n{margin:8px 0 0;font-size:12px;color:var(--muted)}
+
+.basics{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:760px){.basics{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}}
+.basics li{list-style:none;padding:16px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+.basics{margin:0;padding:0}
+
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:16px;font-weight:600;cursor:pointer;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:300;font-size:22px;line-height:1;color:var(--muted);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.65;max-width:46em}
+.mlist{margin:0;padding:0;list-style:none;columns:2;column-gap:32px;font-size:14px;line-height:2.1}
+@media(min-width:760px){.mlist{columns:4}}
+.mlist a{text-decoration:none;color:var(--muted)}.mlist a:hover{color:var(--text)}
+
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:48px 0 max(48px,env(safe-area-inset-bottom));font-size:12px;line-height:1.7}
+footer .brand{color:#fff;margin-bottom:16px}
+footer p{margin:0 0 10px;max-width:60em}
+footer a{color:#fff}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-.photo.top img{will-change:transform}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-/* --- calmer controls --- */
-.hero svg{max-width:190px}
-.hero{background:#0d1f2d;max-height:230px;overflow:hidden}
-.chip{border:0!important;background:none!important;border-bottom:2px solid transparent!important;border-radius:0!important;min-width:2.9rem;padding:0.375rem 0.25rem}
-.chip[aria-pressed="true"]{background:none!important;color:var(--vermilion)!important;border-bottom-color:var(--vermilion)!important}
-.chip[aria-pressed="true"] small{color:var(--vermilion)}
-.days{border-bottom:1px solid #d5dde1}
-.step{border:0;background:none;font-size:1.5rem;color:var(--navy)}
-.faq h3{margin:1rem 0 .25rem;font-size:.95rem}.faq p{margin:0;font-size:.875rem;line-height:1.65;color:#2b3740}.mlist{columns:2;padding-left:1.1rem;font-size:.875rem;line-height:1.9}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.pulse{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="mast">
-  <div class="mast-in">
-    <a class="logo" href="#top"><i></i><b>宮島</b><span id="eyebrow">Miyajima</span></a>
+<a class="skip" href="#today">Skip to today's tide</a>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#"><i></i>Miyajimap<span id="brandsub">宮島</span></a>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button></div>
   </div>
-  <nav class="nav" id="nav" aria-label="Sections"></nav>
 </header>
 <main id="app">
-<div class="wrap" id="top">
-    <figure class="photo top"><img id="topimg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Torii_and_Itsukushima_Shrine.jpg?width=1200" alt="Itsukushima Shrine and the great torii, Miyajima" fetchpriority="high"><div class="ttl"><p class="crumb" id="crumb"></p><h1 id="title"></h1><p class="lead" id="lead"></p></div><figcaption>Itsukushima Shrine, Miyajima &middot; Bernard Gagnon, CC BY-SA 3.0</figcaption></figure>
-  <h2 class="sec-h" id="tide"></h2>
-  <section aria-label="Day">
-    <div class="daybar"><button type="button" class="step" id="prev" aria-label="Previous day">‹</button><h2 id="daylabel"></h2><button type="button" class="step" id="next" aria-label="Next day">›</button></div>
+<section class="hero" aria-labelledby="title">
+  <img id="heroimg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Itsukushima_Shrine_at_high_tide.jpg?width=1280" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Itsukushima_Shrine_at_high_tide.jpg?width=960 960w, https://commons.wikimedia.org/wiki/Special:FilePath/Itsukushima_Shrine_at_high_tide.jpg?width=1920 1920w" sizes="100vw" alt="Itsukushima Shrine and the great torii at high tide, Miyajima" fetchpriority="high">
+  <div class="hero-in">
+    <p class="eyebrow" id="eyebrow">Itsukushima Shrine · Miyajima, Hiroshima</p>
+    <h1 id="title">Is the torii floating today?</h1>
+    <p class="lead" id="lead"></p>
+    <p class="live" id="live" hidden><span class="pulse"></span><span id="livetxt"></span></p>
+  </div>
+  <p class="credit" id="herocredit">Photo: JohnnyOneSpeed, CC BY-SA 3.0</p>
+</section>
+
+<section class="band" id="today" aria-label="Tide for the selected day">
+  <div class="wrap">
+    <div class="daybar"><h2 id="daylabel"></h2><button type="button" class="todaybtn" id="todaybtn" hidden></button><button type="button" class="icon" id="prev" aria-label="Previous day">‹</button><button type="button" class="icon" id="next" aria-label="Next day">›</button></div>
     <div class="days" id="days"></div>
     <p class="note" id="rangeNote" hidden></p>
-  </section>
-  <div>
-    <div class="hero"><div id="hero"></div></div>
-    <div class="over" aria-live="polite">
-      <p class="mood" id="mood"><span class="dot"></span><span id="moodtxt"></span></p>
-      <p class="headline" id="headline"></p>
-      <div class="lvl"><b id="lvlnum"></b><span id="lvlunit"></span><span id="trend"></span></div>
+    <div class="answers" aria-live="polite">
+      <div class="ans"><p class="k"><span class="dot f"></span><span id="kFloat"></span></p><p class="v" id="vFloat"></p><p class="d" id="dFloat"></p></div>
+      <div class="ans"><p class="k"><span class="dot w"></span><span id="kWalk"></span></p><p class="v" id="vWalk"></p><p class="d" id="dWalk"></p></div>
+    </div>
+    <div class="tl" aria-hidden="true">
+      <div class="tl-bar" id="tlbar"></div>
+      <div class="tl-ax"><span>00</span><span style="left:25%">06</span><span style="left:50%">12</span><span style="left:75%">18</span><span style="left:100%">24</span></div>
+      <div class="legend"><span><i class="dot f"></i><b id="lgF"></b></span><span><i class="dot w"></i><b id="lgW"></b></span><span><i class="dot n"></i><b id="lgN"></b></span><span class="sun" id="suntxt"></span></div>
     </div>
   </div>
-  <section class="card ctl">
-    <p class="sub" id="sub"></p>
-    <div class="slider">
-      <label for="tm"><span id="tmlabel"></span><span><output id="tmout" for="tm"></output><button type="button" class="nowbtn" id="nowbtn" hidden></button></span></label>
-      <input type="range" id="tm" min="300" max="1260" step="10" value="600">
+</section>
+
+<section class="s" id="tide">
+  <div class="wrap">
+    <div class="sh"><h2 id="seeTitle"></h2><p id="seeLead"></p></div>
+    <div class="see">
+      <div class="stage" id="hero"></div>
+      <div>
+        <p class="state" id="mood"><span class="dot" id="mooddot"></span><span id="moodtxt"></span></p>
+        <div class="lvl"><b id="lvlnum"></b><span id="lvlunit"></span><span id="trend"></span></div>
+        <p class="headline" id="headline"></p>
+        <p class="sub" id="sub"></p>
+        <div class="slider">
+          <label for="tm"><span id="tmlabel"></span><span><output id="tmout" for="tm"></output><button type="button" class="nowbtn" id="nowbtn" hidden></button></span></label>
+          <input type="range" id="tm" min="0" max="1430" step="10" value="600">
+        </div>
+      </div>
     </div>
-  </section>
-  <section class="card"><h3 id="charttitle"></h3><div id="chart"></div></section>
-  <section class="card"><h3 id="listtitle"></h3><div id="events"></div></section>
-  __NEWS__
-  <section class="guide" id="guide"></section>
-  <h2 class="sec-h" id="basics"></h2><div class="card"><ul class="facts" id="facts" style="margin-top:0"></ul></div>
-  <h2 class="sec-h" id="faq">Miyajima tide FAQ</h2><div class="faq"><h3>When is the Miyajima torii gate surrounded by water?</h3><p>Around high tide. As an unofficial rule of thumb, when the tide level at Hiroshima port is about 250 cm or more, the shrine and torii look like they float. This page shows the level for every hour of every day.</p><h3>Can you walk to the torii gate?</h3><p>At low tide the sea draws back and visitors can usually walk out on the sand to the base of the gate. Check the low-tide time for your day and be back before the water returns.</p><h3>How many high and low tides are there each day?</h3><p>Usually two high tides and two low tides, about six hours apart. The exact times shift every day, so check the table for your date.</p><h3>Where does the tide data come from?</h3><p>From the Japan Meteorological Agency tide tables for Hiroshima (predictions). Itsukushima runs slightly earlier than Hiroshima port, and real water levels also depend on weather.</p></div><h2 class="sec-h" id="months">Tide times by month</h2><ul class="mlist">__MONTHS__</ul>
-  <p class="foot" id="foot"></p>
-  <p class="foot" id="badge"></p>
-  <p class="credits">Photos via Wikimedia Commons: Bernard Gagnon (CC BY-SA 3.0), Bernard Gagnon (CC BY-SA 3.0, sea background), Daderot (public domain), Motokoka (CC BY-SA 4.0), Clifford D (CC BY 2.0). 写真：ウィキメディア・コモンズ。</p>
-</div>
+  </div>
+</section>
+
+<section class="s wash" id="table">
+  <div class="wrap">
+    <div class="sh"><h2 id="tableTitle"></h2><p id="tableLead"></p></div>
+    <div class="tab">
+      <div class="chart"><h3 id="charttitle"></h3><div id="chart"></div></div>
+      <div class="evs"><h3 id="listtitle"></h3><div id="events"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="week">
+  <div class="wrap">
+    <div class="sh"><h2 id="weekTitle"></h2><p id="weekLead"></p></div>
+    <div class="week" id="weeklist"></div>
+  </div>
+</section>
+
+<section class="s wash" id="newswrap"><div class="wrap">__NEWS__</div></section>
+
+<section class="s" id="plan">
+  <div class="wrap">
+    <div class="sh"><h2 id="planTitle"></h2><p id="planLead"></p></div>
+    <div id="guide"></div>
+  </div>
+</section>
+
+<section class="s wash" id="basics">
+  <div class="wrap">
+    <div class="sh"><h2 id="factsTitle"></h2></div>
+    <ul class="basics" id="facts"></ul>
+  </div>
+</section>
+
+<section class="s" id="faq">
+  <div class="wrap">
+    <div class="sh"><h2>Miyajima tide FAQ</h2></div>
+    <div class="faq">
+      <details open><summary>When is the Miyajima torii gate surrounded by water?</summary><p>Around high tide. As an unofficial rule of thumb, when the tide level at Hiroshima port is about 250 cm or more, the shrine and torii look like they float. This page shows the level for every hour of every day.</p></details>
+      <details><summary>Can you walk to the torii gate?</summary><p>At low tide the sea draws back and visitors can usually walk out on the sand to the base of the gate. Check the low-tide time for your day and be back before the water returns.</p></details>
+      <details><summary>How many high and low tides are there each day?</summary><p>Usually two high tides and two low tides, about six hours apart. The exact times shift every day, so check the table for your date.</p></details>
+      <details><summary>Where does the tide data come from?</summary><p>From the Japan Meteorological Agency tide tables for Hiroshima (predictions). Itsukushima runs slightly earlier than Hiroshima port, and real water levels also depend on weather.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="s wash" id="months">
+  <div class="wrap">
+    <div class="sh"><h2>Tide times by month</h2></div>
+    <ul class="mlist">__MONTHS__</ul>
+  </div>
+</section>
 </main>
+<footer>
+  <div class="wrap">
+    <p class="brand"><i></i>Miyajimap</p>
+    <p id="foot"></p>
+    <p id="badge"></p>
+    <p>Photos via Wikimedia Commons: JohnnyOneSpeed (CC BY-SA 3.0), Bernard Gagnon (CC BY-SA 3.0), Daderot (public domain), Motokoka (CC BY-SA 4.0), Clifford D (CC BY 2.0). 写真：ウィキメディア・コモンズ。</p>
+  </div>
+</footer>
 
 <script id="tide-data" type="text/plain">
 __TIDE_DATA__
@@ -220,23 +338,38 @@ function ev(s){s=s.slice(2);if(!s)return[];return s.split(";").map(function(x){v
 RAW.forEach(function(line){var p=line.split("|");var k=p[0];D[k]={k:k,h:p[1].split(",").map(Number),hi:ev(p[2]),lo:ev(p[3])};KEYS.push(k);});
 var DOW_EN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DOW_JA=["日","月","火","水","木","金","土"];
 var MON_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var PHOTO={hi:["https://commons.wikimedia.org/wiki/Special:FilePath/Itsukushima_Shrine_at_high_tide.jpg","Photo: JohnnyOneSpeed, CC BY-SA 3.0","Itsukushima Shrine and the great torii at high tide, Miyajima"],
+lo:["https://commons.wikimedia.org/wiki/Special:FilePath/Torii_and_Itsukushima_Shrine.jpg","Photo: Bernard Gagnon, CC BY-SA 3.0","The great torii of Itsukushima at low tide, with people on the sand"]};
 var T={
-en:{eyebrow:"Miyajima · Itsukushima Shrine",title:"Miyajimap Tide Guide",
-badge:function(a,b){return"Prototype. Predicted tides for "+a+" to "+b+".";},
-prev:"Previous day",next:"Next day",tmLabel:"Time of visit",nowBtn:"Now",level:"cm",
-rising:"Rising",falling:"Falling",
-moodAfloat:"High water",moodWalk:"Low water",moodMoving:"Tide moving",
+en:{brandsub:"宮島",eyebrow:"Itsukushima Shrine · Miyajima, Hiroshima",title:"Is the torii floating today?",
+lead:"Tide times for the great torii gate: when it stands in the sea, and when you can walk out to it.",
+live:function(t,v,s){return"Now "+t+" · "+v+" cm · "+s;},
+badge:function(a,b){return"Predicted tides for "+a+" to "+b+".";},
+prev:"Previous day",next:"Next day",todayBtn:"Today",tmLabel:"Time of visit",nowBtn:"Now",level:"cm",
+rising:"rising",falling:"falling",
+moodAfloat:"Floating",moodWalk:"Low water",moodMoving:"Tide moving",
+kFloat:"Floating torii",kWalk:"Walk to the gate",
+dFloat:"Water at 250 cm or more. The shrine and torii stand in the sea.",
+noFloat:"Not today",dNoFloat:"The water stays under 250 cm, so the shrine is only partly in the sea.",
+dWalk:function(t,v){return"Around low tide at "+t+" ("+v+" cm). Sand near the torii is likely, a rough guess. The sea comes back.";},
+noWalk:"No low tide",
+lgF:"Floating",lgW:"Walkable (rough guess)",lgN:"Night",sun:function(a,b){return"Sunrise "+a+" · Sunset "+b;},
 hAfloat:"The shrine looks like it floats",
 sAfloat:function(v){return"Water level is about "+v+" cm. At 250 cm or more the shrine and torii stand in the sea (unofficial rule of thumb).";},
 hWalk:"Low water: the torii may stand on sand",
 sWalk:function(t,v){return"Low tide is at "+t+" ("+v+" cm). Around this time the sand near the torii is likely to be exposed. This is a rough guess, not an official rule. Follow signs on site; the sea comes back.";},
 hMoving:"Water is on the move",
 sMoving:function(dir,t,v,type){return(type==="H"?"Heading to high tide at ":"Heading to low tide at ")+t+" ("+v+" cm).";},
-chartTitle:"Water level through the day (cm)",line250:"250 cm",illus:"Schematic illustration, not to scale",
+seeTitle:"See it at your time",seeLead:"Drag the time. The torii rises and sinks with the predicted tide.",
+tableTitle:"Tide table",tableLead:"Highs and lows for the selected day, Hiroshima port predictions.",
+chartTitle:"Water level through the day (cm)",line250:"250 cm · floating",illus:"Illustration, not to scale",
 listTitle:"High and low tides",high:"High",low:"Low",
-afloatWin:function(a,b){return"Looks afloat roughly "+a+" to "+b+" (level 250 cm or more).";},
+afloatWin:function(a,b){return"Looks afloat roughly "+a+" to "+b+".";},
 noAfloat:"Stays under 250 cm, so the shrine is only partly in the water.",
 walkAround:function(a,b){return"Likely sand around the torii about "+a+" to "+b+" (rough guess).";},
+weekTitle:"The week ahead",weekLead:"Daylight windows for the next 7 days. Tap a day to open it.",
+wkFloat:"Floating",wkWalk:"Walk",wkNone:"none in daylight",best:"Best",
+planTitle:"Plan your day on the island",planLead:"Food, the walk around the island, the ropeway and a few words of Japanese.",
 factsTitle:"Good to know",
 facts:[
 "Ferry from Miyajimaguchi takes about 10 minutes and costs ¥200 one way (adult). Two companies run it: JR West Miyajima Ferry and Miyajima Matsudai Kisen.",
@@ -244,29 +377,43 @@ facts:[
 "Seeing the torii from outside the shrine is free. Going inside the shrine costs ¥300 for adults.",
 "The torii is about 16.6 m tall."
 ],
-guideTitle:"Plan your visit",crumb:"Hiroshima › Miyajima",lead:"The torii looks very different at high and low tide. Check the tide first.",secTide:"Tide and the torii",nav:[["tide","Tide"],["news","News"],["eat","Eat"],["explore","Explore"],["ropeway","Ropeway"],["japanese","Japanese"],["basics","Basics"]],
+nav:[["today","Today"],["week","Week"],["plan","Plan"],["faq","FAQ"]],
 guideNote:"Checked Dec 2026 on official sites and travel guides. Hours and fares change: confirm before you go.",
 guide:[{"id": "eat", "t": "Eat on the island", "items": ["Try three things: <b>grilled oysters</b>, <b>anago-meshi</b> (grilled sea eel on rice) and <b>momiji manju</b> (maple-leaf cakes; fried on a stick = <b>age-momiji</b>).", "<b>Omotesando</b>, a 350 m covered street from the pier to the shrine, has stalls, eel restaurants and sweets.", "Many stalls close around 5 pm (travel sites). Eat before you head back.", "Most dishes contain seafood or wheat: see the allergy phrase below. Deer grab food and paper, so keep both in your bag."]}, {"id": "explore", "glance": [["Shrine", "¥300 adults · 6:30–17:00 in December"], ["Senjokaku", "8:30–16:30 all year"], ["Daisho-in", "Free · 8:00–17:00"], ["Time needed", "4–6 hours (more with Mt. Misen)"]], "t": "Getting around the island", "items": ["Pier to shrine: about 10 minutes on foot along the sea.", "Plan 4 to 6 hours. A simple route: shrine in the morning, lunch on Omotesando, then Daisho-in or the ropeway.", "<b>Senjokaku</b> is a huge wooden hall. <b>Mt. Misen</b> takes 1.5 to 2.5 hours on foot from town, or take the ropeway.", "Do not feed the wild deer."]}, {"id": "ropeway", "glance": [["Ride time", "About 15 min up (2 lines)"], ["Hours", "Up 9:00–16:00 · Down 9:20–16:30"], ["Fare", "Adult round trip ¥2,000 · one way ¥1,100 · child ¥1,000 round trip"], ["Pay", "Card, IC card, PayPay at the bottom only"]], "notice": "Closes in strong wind or thunder, and for maintenance twice a year. One travel site reports 18 Jan to 1 Mar 2027: confirm on the official site.", "t": "Miyajima Ropeway (Mt. Misen)", "items": ["Two lines: Momijidani → Kayatani (about 10 min, change cars) → Shishiiwa (about 4 min).", "Free shuttle bus to Momijidani Station (about 3 min ride). On foot from the pier: about 20 to 25 min.", "Last car down is 16:30. If you miss it, you walk down.", "The summit is about 30 min on foot from Shishiiwa. The Shishiiwa viewpoint is good too."]}, {"id": "japanese", "t": "Easy Japanese", "phrases": [["ありがとうございます", "Arigatō gozaimasu", "Thank you"], ["すみません", "Sumimasen", "Excuse me / sorry"], ["これをください", "Kore o kudasai", "This one, please"], ["いくらですか", "Ikura desu ka", "How much is it?"], ["カードは使えますか", "Kādo wa tsukaemasu ka", "Can I pay by card?"], ["トイレはどこですか", "Toire wa doko desu ka", "Where is the toilet?"], ["ロープウェーの乗り場はどこですか", "Rōpuwē no noriba wa doko desu ka", "Where is the ropeway?"], ["次のフェリーは何時ですか", "Tsugi no ferī wa nanji desu ka", "What time is the next ferry?"], ["写真を撮ってもいいですか", "Shashin o totte mo ii desu ka", "May I take a photo?"], ["牡蠣アレルギーがあります", "Kaki arerugī ga arimasu", "I am allergic to oysters"], ["おいしい！", "Oishii!", "Delicious!"]], "signs": [["大鳥居", "Ō-torii", "The big torii gate"], ["厳島神社", "Itsukushima Jinja", "Itsukushima Shrine"], ["弥山", "Misen", "Mt. Misen"], ["乗り場", "Noriba", "Boarding point"], ["入口 / 出口", "Iriguchi / Deguchi", "Entrance / Exit"], ["満潮 / 干潮", "Manchō / Kanchō", "High tide / Low tide"]], "signsTitle": "Words you will see"}],
 foot:"Tide data: Japan Meteorological Agency tide tables (Hiroshima station, astronomical predictions), reprocessed for this page. Levels are in cm above the chart datum used in the table. Real water levels shift with weather and pressure, and Itsukushima port runs slightly earlier than Hiroshima port. Fees checked in December 2026; confirm on official sites before you go. The 250 cm line and the low-tide windows are rough guides, not official thresholds.",
 outOfRange:function(a,b){return"Today is outside the data range ("+a+" to "+b+"). Showing the nearest day.";},
 dayLabel:function(y,m,d,w){return DOW_EN[w]+" "+d+" "+MON_EN[m-1]+" "+y;},
+dayShort:function(m,d,w){return DOW_EN[w]+" "+d+" "+MON_EN[m-1];},
 dateShort:function(y,m,d){return d+" "+MON_EN[m-1]+" "+y;}},
-ja:{eyebrow:"宮島 · 嚴島神社",title:"ミヤジマップ 大鳥居 潮位ガイド",
-badge:function(a,b){return"試作版です。"+a+"〜"+b+"の予測潮位を表示します。";},
-prev:"前の日",next:"次の日",tmLabel:"訪れる時刻",nowBtn:"いま",level:"cm",
+ja:{brandsub:"宮島",eyebrow:"嚴島神社 · 広島・宮島",title:"今日、大鳥居は海に浮かぶ？",
+lead:"大鳥居が海に立つ時間と、歩いて近くまで行ける時間がひと目でわかる潮位ガイドです。",
+live:function(t,v,s){return"いま "+t+" · "+v+"cm · "+s;},
+badge:function(a,b){return a+"〜"+b+"の予測潮位を表示しています。";},
+prev:"前の日",next:"次の日",todayBtn:"今日",tmLabel:"訪れる時刻",nowBtn:"いま",level:"cm",
 rising:"上げ潮",falling:"下げ潮",
-moodAfloat:"満ち潮",moodWalk:"引き潮",moodMoving:"潮が動いています",
+moodAfloat:"浮かんで見える",moodWalk:"引き潮",moodMoving:"潮が動いています",
+kFloat:"海に浮かぶ大鳥居",kWalk:"歩いて大鳥居へ",
+dFloat:"潮位250cm以上。社殿と大鳥居が海の中に立つ姿になります。",
+noFloat:"今日はなし",dNoFloat:"潮位は250cmに届かず、社殿は一部だけ海に浸かります。",
+dWalk:function(t,v){return"干潮 "+t+"（"+v+"cm）の前後。大鳥居の周りに砂が出そうな時間（推測）。潮は戻ってきます。";},
+noWalk:"干潮なし",
+lgF:"浮かんで見える",lgW:"歩けそう（推測）",lgN:"夜",sun:function(a,b){return"日の出 "+a+" · 日の入り "+b;},
 hAfloat:"社殿が海に浮かんで見える時間帯",
 sAfloat:function(v){return"潮位は約"+v+"cmです。250cm以上で、社殿と大鳥居が海の中に立つ姿になります（公式ではない目安）。";},
 hWalk:"引き潮：大鳥居の足元に砂が出るかも",
 sWalk:function(t,v){return"干潮は"+t+"（"+v+"cm）です。この前後は大鳥居の周りの砂が出やすくなります。あくまで私の推測で、公式の基準ではありません。現地の案内に従ってください。潮は戻ってきます。";},
 hMoving:"潮が動いている時間帯",
 sMoving:function(dir,t,v,type){return(type==="H"?"満潮":"干潮")+"（"+t+"、"+v+"cm）に向かっています。";},
-chartTitle:"一日の潮位の変化（cm）",line250:"250cm",illus:"イメージ図（縮尺は実際と異なります）",
+seeTitle:"訪れる時刻で見る",seeLead:"時刻を動かすと、予測潮位に合わせて大鳥居の姿が変わります。",
+tableTitle:"潮見表",tableLead:"選んだ日の満潮と干潮（広島港の予測値）。",
+chartTitle:"一日の潮位の変化（cm）",line250:"250cm・浮かんで見える",illus:"イメージ図（縮尺は実際と異なります）",
 listTitle:"満潮と干潮",high:"満潮",low:"干潮",
-afloatWin:function(a,b){return"およそ"+a+"〜"+b+"は浮かんで見えます（潮位250cm以上）。";},
+afloatWin:function(a,b){return"およそ"+a+"〜"+b+"は浮かんで見えます。";},
 noAfloat:"潮位は250cmに届かず、社殿は一部だけ海に浸かります。",
 walkAround:function(a,b){return"大鳥居の周りに砂が出そうなのはおよそ"+a+"〜"+b+"（推測）。";},
+weekTitle:"この先7日間",weekLead:"明るい時間の見どころ。日付を押すとその日を表示します。",
+wkFloat:"浮かぶ",wkWalk:"歩ける",wkNone:"明るいうちはなし",best:"おすすめ",
+planTitle:"島での1日を計画する",planLead:"食べもの、島の回り方、ロープウェー、やさしい日本語。",
 factsTitle:"知っておきたいこと",
 facts:[
 "宮島口からフェリーで約10分、片道200円（大人）です。JR西日本宮島フェリーと宮島松大汽船の2社が運航しています。",
@@ -274,15 +421,16 @@ facts:[
 "大鳥居を境内の外から見るのは無料です。嚴島神社に昇殿するときは大人300円です。",
 "大鳥居の高さは約16.6mです。"
 ],
-guideTitle:"観光ガイド（外国の方向け）",crumb:"広島 › 宮島",lead:"大鳥居は満潮と干潮でまったく違う姿になります。まず潮を確認しましょう。",secTide:"潮と大鳥居",nav:[["tide","潮位"],["news","お知らせ"],["eat","食べる"],["explore","歩く"],["ropeway","ロープウェー"],["japanese","日本語"],["basics","基本情報"]],
+nav:[["today","今日"],["week","7日間"],["plan","観光"],["faq","よくある質問"]],
 guideNote:"2026年12月に公式サイトと旅行ガイドで確認。時間・料金は変わるので、行く前に確認してください。",
 guide:[{"id": "eat", "t": "島で食べるもの", "items": ["名物は3つ。<b>焼き牡蠣</b>、<b>あなご飯</b>（焼き穴子をのせたごはん）、<b>もみじ饅頭</b>（串に刺して揚げたものは<b>揚げもみじ</b>）。", "<b>表参道商店街</b>は桟橋から神社までの約350mのアーケード。屋台、穴子の店、お菓子が並びます。", "屋台は午後5時ごろに閉まる店が多いそうです（旅行サイト）。帰る前に食べましょう。", "海産物と小麦を使う料理が多いです。アレルギーは下の文を見せてください。鹿は食べ物や紙を取るので、かばんにしまいます。"]}, {"id": "explore", "glance": [["嚴島神社", "大人300円 · 12月は6:30〜17:00"], ["千畳閣", "通年 8:30〜16:30"], ["大聖院", "無料 · 8:00〜17:00"], ["所要時間", "4〜6時間（弥山に登るならさらに）"]], "t": "島の回り方", "items": ["桟橋から神社まで、海沿いを歩いて約10分。", "目安は4〜6時間。午前に神社、昼は表参道で食事、そのあと大聖院かロープウェーが簡単です。", "<b>千畳閣</b>は大きな木造の建物。<b>弥山</b>は町から歩いて1.5〜2.5時間、ロープウェーなら短くなります。", "野生の鹿にえさはあげないでください。"]}, {"id": "ropeway", "glance": [["乗車時間", "上りで約15分（2路線）"], ["時間", "上り9:00〜16:00 · 下り9:20〜16:30"], ["料金", "大人 往復2,000円 · 片道1,100円 · 小学生 往復1,000円"], ["支払い", "カード・交通系IC・PayPay（麓の駅のみ）"]], "notice": "強風や雷で運休し、年2回は整備で休みます。旅行サイトでは2027年1月18日〜3月1日と伝えています。公式サイトで確認してください。", "t": "宮島ロープウエー（弥山）", "items": ["2路線：紅葉谷 → 榧谷（約10分、乗り換え）→ 獅子岩（約4分）。", "紅葉谷駅へは無料シャトルバス（乗車約3分）。桟橋から歩くと約20〜25分。", "下りの最終は16:30。乗り遅れると歩いて下ります。", "山頂は獅子岩駅から歩いて約30分。獅子岩展望台も眺めがよいです。"]}, {"id": "japanese", "t": "やさしい日本語（見せて使う）", "phrases": [["ありがとうございます", "Arigatō gozaimasu", "Thank you"], ["すみません", "Sumimasen", "Excuse me / sorry"], ["これをください", "Kore o kudasai", "This one, please"], ["いくらですか", "Ikura desu ka", "How much is it?"], ["カードは使えますか", "Kādo wa tsukaemasu ka", "Can I pay by card?"], ["トイレはどこですか", "Toire wa doko desu ka", "Where is the toilet?"], ["ロープウェーの乗り場はどこですか", "Rōpuwē no noriba wa doko desu ka", "Where is the ropeway?"], ["次のフェリーは何時ですか", "Tsugi no ferī wa nanji desu ka", "What time is the next ferry?"], ["写真を撮ってもいいですか", "Shashin o totte mo ii desu ka", "May I take a photo?"], ["牡蠣アレルギーがあります", "Kaki arerugī ga arimasu", "I am allergic to oysters"], ["おいしい！", "Oishii!", "Delicious!"]], "signs": [["大鳥居", "Ō-torii", "The big torii gate"], ["厳島神社", "Itsukushima Jinja", "Itsukushima Shrine"], ["弥山", "Misen", "Mt. Misen"], ["乗り場", "Noriba", "Boarding point"], ["入口 / 出口", "Iriguchi / Deguchi", "Entrance / Exit"], ["満潮 / 干潮", "Manchō / Kanchō", "High tide / Low tide"]], "signsTitle": "よく見る言葉（英語の意味つき）"}],
 foot:"潮位データ：気象庁の潮位表（広島、天文潮位の推算値）を加工して作成しました。数値は表の基準面からの高さ(cm)です。実際の潮位は天気や気圧で変わります。厳島港は広島港より少し早く潮が動きます。料金は2026年12月に確認した内容です。お出かけ前に公式サイトでご確認ください。250cmの線と引き潮の時間帯は目安で、公式の基準ではありません。",
 outOfRange:function(a,b){return"今日は表示できる期間（"+a+"〜"+b+"）の外です。いちばん近い日を表示しています。";},
-dayLabel:function(y,m,d,w){return y+"年"+m+"月"+d+"日（"+DOW_JA[w]+"）";},
+dayLabel:function(y,m,d,w){return m+"月"+d+"日（"+DOW_JA[w]+"）";},
+dayShort:function(m,d,w){return m+"/"+d+"（"+DOW_JA[w]+"）";},
 dateShort:function(y,m,d){return y+"年"+m+"月"+d+"日";}}
 };
-var TH=250,LOWBAND=60;
+var TH=250,LOWBAND=60,LAT=34.296,LNG=132.319;
 function parseKey(k){return{y:+k.slice(0,4),m:+k.slice(4,6),d:+k.slice(6,8)};}
 function dow(k){var p=parseKey(k);return new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay();}
 function hhmm(m){m=Math.round(m);var h=Math.floor(m/60)%24,mm=m%60;return(h<10?"0":"")+h+":"+(mm<10?"0":"")+mm;}
@@ -295,6 +443,16 @@ function extremes(k){var d=D[k],a=[];d.hi.forEach(function(e){a.push({m:e.m,v:e.
 var nk=KEYS[idx(k)+1];if(nk){D[nk].hi.forEach(function(e){a.push({m:e.m+1440,v:e.v,t:"H"});});D[nk].lo.forEach(function(e){a.push({m:e.m+1440,v:e.v,t:"L"});});}
 a.sort(function(x,y){return x.m-y.m;});return a;}
 function windows(k,test){var out=[],s=null;for(var m=0;m<=1440;m+=5){var on=test(lvl(k,Math.min(m,1439)));if(on&&s===null)s=m;if(!on&&s!==null){out.push([s,m-5]);s=null;}}if(s!==null)out.push([s,1440]);return out;}
+function afloatW(k){return windows(k,function(v){return v>=TH;});}
+function walkW(k){return D[k].lo.map(function(e){return[Math.max(0,e.m-LOWBAND),Math.min(1439,e.m+LOWBAND),e];});}
+/* sunrise / sunset for Miyajima (NOAA approximation), minutes after midnight JST */
+function sunTimes(k){var p=parseKey(k),r=Math.PI/180;var n=Math.round((Date.UTC(p.y,p.m-1,p.d)-Date.UTC(p.y,0,1))/864e5)+1;
+var g=2*Math.PI/365*(n-1);var eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+var de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+var ha=Math.acos(Math.cos(90.833*r)/(Math.cos(LAT*r)*Math.cos(de))-Math.tan(LAT*r)*Math.tan(de))/r;
+return{rise:720-4*(LNG+ha)-eq+540,set:720-4*(LNG-ha)-eq+540};}
+function clip(w,a,b){return w.map(function(x){return[Math.max(x[0],a),Math.min(x[1],b),x[2]];}).filter(function(x){return x[1]-x[0]>=20;});}
+function rng(w){return hhmm(w[0])+"–"+hhmm(Math.min(w[1],1439));}
 
 var S={k:KEYS[0],tm:600,lang:"en"};
 var todayInfo=tokyoNow();var clamped=false;
@@ -302,6 +460,8 @@ function pickStart(){var k=todayInfo.key;if(D[k])return k;clamped=true;return k<
 function isToday(){return S.k===todayInfo.key;}
 function t(){return T[S.lang];}
 function $(i){return document.getElementById(i);}
+function pct(m){return(Math.max(0,Math.min(1440,m))/1440*100).toFixed(2)+"%";}
+function seg(cls,a,b){return'<span class="'+cls+'" style="left:'+pct(a)+';width:'+(Math.max(0,b-a)/1440*100).toFixed(2)+'%"></span>';}
 
 function artSVG(id){var o='<svg class="art" viewBox="0 0 360 92" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">',e='</svg>';
 if(id==="eat")return o+'<rect width="360" height="92" fill="#f1e5c8"/><g transform="translate(86 30)"><path d="M-46 8h92a46 40 0 0 1-92 0z" fill="#c4301c"/><ellipse cx="0" cy="8" rx="46" ry="12" fill="#fffaf0"/><rect x="-30" y="-4" width="26" height="9" rx="4.5" fill="#8a4b24" transform="rotate(-12)"/><rect x="-6" y="-6" width="30" height="9" rx="4.5" fill="#a15c2c" transform="rotate(8)"/></g><g transform="translate(200 46)"><path d="M0-30l8 14 16-4-6 15 14 8-17 2 3 17-14-9-14 9 3-17-17-2 14-8-6-15 16 4z" fill="#d9482b" transform="scale(.85)"/></g><g transform="translate(276 52)"><ellipse rx="34" ry="20" fill="#cfd3d0"/><ellipse rx="28" ry="14" fill="#f2efe6"/><path d="M-18 0q18-12 36 0q-18 10-36 0z" fill="#e6dfcd"/></g>'+e;
@@ -309,62 +469,92 @@ if(id==="explore")return o+'<rect width="360" height="92" fill="#dbeaf0"/><path 
 if(id==="ropeway")return o+'<defs><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccbe0"/><stop offset="1" stop-color="#e8f2f4"/></linearGradient></defs><rect width="360" height="92" fill="url(#rs)"/><path d="M0 92V50l70-22 60 24 70-34 70 36 90-14v52z" fill="#6f9a7c"/><path d="M0 92V68l90-18 80 14 90-20 100 22v26z" fill="#4f7a5d"/><path d="M-4 70L364 14" stroke="#444" stroke-width="1.6"/><g transform="translate(176 40) rotate(-8)"><path d="M0 0v10" stroke="#444" stroke-width="1.6"/><rect x="-17" y="10" width="34" height="24" rx="4" fill="#c4301c"/><rect x="-12" y="14" width="10" height="11" fill="#fff" opacity=".85"/><rect x="2" y="14" width="10" height="11" fill="#fff" opacity=".85"/></g>'+e;
 if(id==="japanese")return o+'<rect width="360" height="92" fill="#f1e5c8"/><g><rect x="34" y="14" width="150" height="40" rx="10" fill="#fff"/><path d="M60 54l-6 14 18-14z" fill="#fff"/><text x="109" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a33" font-family="var(--font)">ありがとう</text></g><g><rect x="196" y="34" width="130" height="40" rx="10" fill="#c4301c"/><path d="M300 74l6 12-20-12z" fill="#c4301c"/><text x="261" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="var(--font)">Thank you</text></g>'+e;
 return"";}
-var PH={"eat": ["https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_oysters_Food_in_Miyajima_-_DSC02189.JPG?width=900", "Grilled oysters, Miyajima · Daderot, public domain"], "explore": ["https://commons.wikimedia.org/wiki/Special:FilePath/Deer_at_Miyajima_island.jpg?width=900", "Deer on Miyajima · Motokoka, CC BY-SA 4.0"], "ropeway": ["https://commons.wikimedia.org/wiki/Special:FilePath/Miyajima_Ropeway.jpg?width=900", "Miyajima Ropeway · Clifford D, CC BY 2.0"]};
-function artOrPhoto(id){var p=PH[id];if(p)return '<figure class="photo"><img loading="lazy" src="'+p[0]+'" alt="" onerror="this.parentNode.style.display=\'none\'"><figcaption>'+p[1]+'</figcaption></figure>';return artSVG(id);}
+var PH={"eat": ["https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_oysters_Food_in_Miyajima_-_DSC02189.JPG?width=960", "Grilled oysters, Miyajima · Daderot, public domain"], "explore": ["https://commons.wikimedia.org/wiki/Special:FilePath/Deer_at_Miyajima_island.jpg?width=960", "Deer on Miyajima · Motokoka, CC BY-SA 4.0"], "ropeway": ["https://commons.wikimedia.org/wiki/Special:FilePath/Miyajima_Ropeway.jpg?width=960", "Miyajima Ropeway · Clifford D, CC BY 2.0"]};
+var JPART='<svg viewBox="0 0 400 300" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#eef2f3"/><rect x="48" y="62" width="250" height="110" rx="22" fill="#fff"/><path d="M92 172l-12 26 34-26z" fill="#fff"/><text x="173" y="128" text-anchor="middle" font-size="34" font-weight="700" fill="#14212a" font-family="var(--sans)">ありがとう</text><text x="173" y="155" text-anchor="middle" font-size="14" fill="#2a7fae" font-family="var(--sans)">Arigatō</text><rect x="196" y="186" width="160" height="62" rx="18" fill="#e0442b"/><path d="M326 248l10 22-30-22z" fill="#e0442b"/><text x="276" y="225" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="var(--sans)">Thank you</text></svg>';
+function artOrPhoto(id){var p=PH[id];if(p)return '<figure class="ph"><img loading="lazy" decoding="async" src="'+p[0]+'" alt="" onerror="this.style.display=\'none\'"><figcaption>'+p[1]+'</figcaption></figure>';return '<figure class="ph art">'+(id==="japanese"?JPART:artSVG(id))+'</figure>';}
 function renderGuide(L){var h='';
-L.guide.forEach(function(g,i){h+='<h2 class="sec-h" id="'+g.id+'">'+g.t+'</h2><div class="card gd">'+artOrPhoto(g.id);
+L.guide.forEach(function(g){h+='<article class="gd" id="'+g.id+'">'+artOrPhoto(g.id)+'<div><h3>'+g.t+'</h3>';
 if(g.glance)h+='<dl class="glance">'+g.glance.map(function(r){return'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>';}).join("")+'</dl>';
 if(g.notice)h+='<p class="notice">'+g.notice+'</p>';
 if(g.items)h+='<ul class="facts">'+g.items.map(function(x){return'<li>'+x+'</li>';}).join("")+'</ul>';
-if(g.phrases){h+='<ul class="ph">'+g.phrases.map(function(p){return'<li><span class="jp" lang="ja">'+p[0]+'</span><span class="ro">'+p[1]+'</span><span class="me">'+p[2]+'</span></li>';}).join("")+'</ul>';
-h+='<h4 class="sh">'+g.signsTitle+'</h4><ul class="ph">'+g.signs.map(function(p){return'<li><span class="jp" lang="ja">'+p[0]+'</span><span class="ro">'+p[1]+'</span><span class="me">'+p[2]+'</span></li>';}).join("")+'</ul>';}
-h+='</div>';});
-h+='<p class="foot">'+L.guideNote+'</p>';$("guide").innerHTML=h;}
+if(g.phrases){h+='<ul class="phr">'+g.phrases.map(function(p){return'<li><span class="jp" lang="ja">'+p[0]+'</span><span class="ro">'+p[1]+'</span><span class="me">'+p[2]+'</span></li>';}).join("")+'</ul>';
+h+='<p class="sub2">'+g.signsTitle+'</p><ul class="phr">'+g.signs.map(function(p){return'<li><span class="jp" lang="ja">'+p[0]+'</span><span class="ro">'+p[1]+'</span><span class="me">'+p[2]+'</span></li>';}).join("")+'</ul>';}
+h+='</div></article>';});
+h+='<p class="foot-n">'+L.guideNote+'</p>';$("guide").innerHTML=h;}
+
 function renderStatic(){var L=t();document.documentElement.lang=S.lang;
-$("eyebrow").textContent=L.eyebrow;$("title").textContent=L.title;
+["brandsub","eyebrow","title","lead","seeTitle","seeLead","tableTitle","tableLead","weekTitle","weekLead","planTitle","planLead","factsTitle","kFloat","kWalk","lgF","lgW","lgN"].forEach(function(id){$(id).textContent=L[id];});
 var a=parseKey(KEYS[0]),b=parseKey(KEYS[KEYS.length-1]);
 $("badge").textContent=L.badge(L.dateShort(a.y,a.m,a.d),L.dateShort(b.y,b.m,b.d));
-$("prev").setAttribute("aria-label",L.prev);$("next").setAttribute("aria-label",L.next);
+$("prev").setAttribute("aria-label",L.prev);$("next").setAttribute("aria-label",L.next);$("todaybtn").textContent=L.todayBtn;
 $("tmlabel").textContent=L.tmLabel;$("nowbtn").textContent=L.nowBtn;
-$("charttitle").textContent=L.chartTitle;$("listtitle").textContent=L.listTitle;$("basics").textContent=L.factsTitle;
+$("charttitle").textContent=L.chartTitle;$("listtitle").textContent=L.listTitle;
 $("facts").innerHTML=L.facts.map(function(x){return"<li>"+x+"</li>";}).join("");
-$("foot").textContent=L.foot;renderGuide(L);$("crumb").textContent=L.crumb;$("lead").textContent=L.lead;$("tide").textContent=L.secTide;$("nav").innerHTML=L.nav.map(function(n){return'<a href="#'+n[0]+'">'+n[1]+'</a>';}).join("");
+$("foot").textContent=L.foot;renderGuide(L);
+$("nav").innerHTML=L.nav.map(function(n){return'<a href="#'+n[0]+'">'+n[1]+'</a>';}).join("");
 var rn=$("rangeNote");if(clamped){rn.hidden=false;rn.textContent=L.outOfRange(L.dateShort(a.y,a.m,a.d),L.dateShort(b.y,b.m,b.d));}else rn.hidden=true;
 document.querySelectorAll("[data-lang]").forEach(function(btn){btn.setAttribute("aria-pressed",String(btn.getAttribute("data-lang")===S.lang));});
-}
+renderLive();}
+
+function renderLive(){var L=t(),k=todayInfo.key;var el=$("live");if(!D[k]){el.hidden=true;return;}
+var v=Math.round(lvl(k,todayInfo.min));var near=D[k].lo.some(function(e){return Math.abs(e.m-todayInfo.min)<=LOWBAND;});
+var st=v>=TH?L.moodAfloat:(near?L.moodWalk:L.moodMoving);
+$("livetxt").innerHTML=L.live("<b>"+hhmm(todayInfo.min)+"</b>",v,"<b>"+st+"</b>");el.hidden=false;
+var ph=v>=TH?PHOTO.hi:(near?PHOTO.lo:PHOTO.hi);var img=$("heroimg");
+if(img.getAttribute("data-src")!==ph[0]){img.setAttribute("data-src",ph[0]);img.src=ph[0]+"?width=1280";img.srcset=ph[0]+"?width=960 960w, "+ph[0]+"?width=1920 1920w";img.alt=ph[2];$("herocredit").textContent=ph[1];}}
+
 function renderDays(){var L=t();var h="";KEYS.forEach(function(k){var p=parseKey(k),w=dow(k);var wd=S.lang==="ja"?DOW_JA[w]:DOW_EN[w];
 h+='<button type="button" class="chip'+(k===todayInfo.key?" today":"")+'" data-k="'+k+'" aria-pressed="'+(k===S.k)+'"><small>'+((p.d===1||k===KEYS[0])?(S.lang==='ja'?p.m+'月 ':MON_EN[p.m-1]+' '):'')+wd+'</small><b>'+p.d+'</b></button>';});
 $("days").innerHTML=h;var c=$("days").querySelector('[aria-pressed="true"]');
 if(c){var box=$("days");box.scrollLeft=c.offsetLeft-box.clientWidth/2+c.offsetWidth/2;}
 var p=parseKey(S.k);$("daylabel").textContent=L.dayLabel(p.y,p.m,p.d,dow(S.k));
+$("todaybtn").hidden=isToday()||!D[todayInfo.key];
 $("prev").disabled=idx(S.k)<=0;$("next").disabled=idx(S.k)>=KEYS.length-1;}
 
-function chartSVG(){var d=D[S.k],L=t();var W=360,H=156,ml=34,mr=12,mt=16,mb=24,ymin=-60,ymax=400;
+function renderAnswers(){var L=t(),k=S.k;var af=afloatW(k),wk=walkW(k),sun=sunTimes(k);
+if(af.length){$("vFloat").className="v";$("vFloat").innerHTML=rng(af[0])+(af[1]?'<small>+ '+af.slice(1).map(rng).join(", ")+'</small>':'');$("dFloat").textContent=L.dFloat;}
+else{$("vFloat").className="v none";$("vFloat").textContent=L.noFloat;$("dFloat").textContent=L.dNoFloat;}
+if(wk.length){var day=wk.filter(function(w){return w[1]>sun.rise&&w[0]<sun.set;});var first=(day[0]||wk[0]);var rest=wk.filter(function(w){return w!==first;});
+$("vWalk").className="v";$("vWalk").innerHTML=rng(first)+(rest.length?'<small>+ '+rest.map(rng).join(", ")+'</small>':'');$("dWalk").textContent=L.dWalk(hhmm(first[2].m),first[2].v);}
+else{$("vWalk").className="v none";$("vWalk").textContent=L.noWalk;$("dWalk").textContent="";}
+var bar=seg("n",0,sun.rise)+seg("n",sun.set,1440);wk.forEach(function(w){bar+=seg("w",w[0],w[1]);});af.forEach(function(w){bar+=seg("f",w[0],w[1]);});
+if(isToday())bar+='<span class="now" style="left:'+pct(todayInfo.min)+'"></span>';
+$("tlbar").innerHTML=bar;$("suntxt").textContent=L.sun(hhmm(sun.rise),hhmm(sun.set));}
+
+function renderWeek(){var L=t();var start=D[todayInfo.key]?idx(todayInfo.key):idx(S.k);var ks=KEYS.slice(start,start+7);var best=null,bv=-1;
+var rows=ks.map(function(k){var sun=sunTimes(k),af=clip(afloatW(k),sun.rise,sun.set),wk=clip(walkW(k),sun.rise,sun.set);
+var peak=0;for(var m=Math.ceil(sun.rise/10)*10;m<sun.set;m+=10){peak=Math.max(peak,lvl(k,m));}if(af.length&&peak>bv){bv=peak;best=k;}
+return{k:k,sun:sun,af:af,wk:wk,allaf:afloatW(k),allwk:walkW(k)};});
+$("weeklist").innerHTML=rows.map(function(r){var p=parseKey(r.k),w=dow(r.k);var bar=seg("n",0,r.sun.rise)+seg("n",r.sun.set,1440);
+r.allwk.forEach(function(x){bar+=seg("w",x[0],x[1]);});r.allaf.forEach(function(x){bar+=seg("f",x[0],x[1]);});
+var ddTop=S.lang==="ja"?(p.m+"/"+p.d):DOW_EN[w];var ddBig=S.lang==="ja"?DOW_JA[w]:(p.d+" "+MON_EN[p.m-1]);
+return'<button type="button" class="wk'+(r.k===S.k?" sel":"")+'" data-k="'+r.k+'"><span class="dd">'+ddTop+'<b>'+ddBig+(r.k===best?'<span class="best">'+L.best+'</span>':'')+'</b></span><span class="mini">'+bar+'</span>'
++'<span class="txt"><span><i class="dot f"></i>'+L.wkFloat+' '+(r.af.length?r.af.map(rng).join(", "):'<em>'+L.wkNone+'</em>')+'</span><span><i class="dot w"></i>'+L.wkWalk+' '+(r.wk.length?r.wk.map(rng).join(", "):'<em>'+L.wkNone+'</em>')+'</span></span></button>';}).join("");}
+
+function chartSVG(){var d=D[S.k],L=t(),sun=sunTimes(S.k);var W=420,H=200,ml=34,mr=10,mt=18,mb=26,ymin=-60,ymax=400;
 function X(m){return ml+(m/1440)*(W-ml-mr);}function Y(v){return mt+(1-(v-ymin)/(ymax-ymin))*(H-mt-mb);}
-var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+L.chartTitle+'"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6a8a" stop-opacity=".22"/><stop offset=".75" stop-color="#1b6a8a" stop-opacity=".02"/><stop offset="1" stop-color="#72d4f0" stop-opacity="0"/></linearGradient></defs>';
+var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+L.chartTitle+'"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9fd0" stop-opacity=".28"/><stop offset="1" stop-color="#3f9fd0" stop-opacity="0"/></linearGradient></defs>';
+s+='<rect class="nightb" x="'+X(0)+'" y="'+mt+'" width="'+(X(sun.rise)-X(0))+'" height="'+(H-mt-mb)+'"/><rect class="nightb" x="'+X(sun.set)+'" y="'+mt+'" width="'+(X(1440)-X(sun.set))+'" height="'+(H-mt-mb)+'"/>';
 [0,100,200,300].forEach(function(v){s+='<line class="g" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(ml-6)+'" y="'+(Y(v)+3.5)+'" text-anchor="end">'+v+'</text>';});
-for(var h=0;h<=24;h+=3){s+='<text class="ax" x="'+X(h*60)+'" y="'+(H-7)+'" text-anchor="middle">'+h+'</text>';}
-d.lo.forEach(function(e){var a=Math.max(0,e.m-LOWBAND),b=Math.min(1440,e.m+LOWBAND);s+='<rect class="band" x="'+X(a)+'" y="'+mt+'" width="'+(X(b)-X(a))+'" height="'+(H-mt-mb)+'" rx="3"/>';});
-var leftCrowd=d.hi.concat(d.lo).some(function(e){return e.m<360&&Math.abs(e.v-TH)<50;});
-var rightCrowd=d.hi.concat(d.lo).some(function(e){return e.m>1080&&Math.abs(e.v-TH)<50;});
-var thRight=leftCrowd&&!rightCrowd;
-s+='<line class="th" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(TH)+'" y2="'+Y(TH)+'"/><text class="thl" x="'+(thRight?(W-mr-3):(ml+4))+'" y="'+(Y(TH)-5)+'" text-anchor="'+(thRight?"end":"start")+'">'+L.line250+'</text>';
+for(var h=0;h<=24;h+=3){s+='<text class="ax" x="'+X(h*60)+'" y="'+(H-8)+'" text-anchor="middle">'+h+'</text>';}
+d.lo.forEach(function(e){var a=Math.max(0,e.m-LOWBAND),b=Math.min(1440,e.m+LOWBAND);s+='<rect class="band-l" x="'+X(a)+'" y="'+mt+'" width="'+(X(b)-X(a))+'" height="'+(H-mt-mb)+'" rx="3"/>';});
+var leftCrowd=d.hi.concat(d.lo).some(function(e){return e.m<420&&Math.abs(e.v-TH)<60;});
+s+='<line class="th" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(TH)+'" y2="'+Y(TH)+'"/><text class="thl" x="'+(leftCrowd?(W-mr-3):(ml+4))+'" y="'+(Y(TH)-6)+'" text-anchor="'+(leftCrowd?"end":"start")+'">'+L.line250+'</text>';
 var pts=[];for(var m=0;m<=1440;m+=10){pts.push([X(m),Y(lvl(S.k,Math.min(m,1439)))]);}
 var path="M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L");
 s+='<path class="area" d="'+path+' L'+X(1440)+" "+Y(ymin)+" L"+X(0)+" "+Y(ymin)+' Z"/><path class="curve" d="'+path+'"/>';
-d.hi.concat(d.lo).forEach(function(e){var up=d.hi.indexOf(e)>=0;var x=X(e.m),y=Y(e.v);var anc=x>W-54?"end":(x<ml+30?"start":"middle");
-s+='<circle class="pt" cx="'+x+'" cy="'+y+'" r="3.6"/><text class="pl" x="'+x+'" y="'+(up?y-8.5:y+15.5)+'" text-anchor="'+anc+'">'+hhmm(e.m)+" "+e.v+'</text>';});
+d.hi.concat(d.lo).forEach(function(e){var up=d.hi.indexOf(e)>=0;var x=X(e.m),y=Y(e.v);var anc=x>W-50?"end":(x<ml+28?"start":"middle");
+s+='<circle class="pt" cx="'+x+'" cy="'+y+'" r="3.6"/><text class="pl" x="'+x+'" y="'+(up?y-9:y+17)+'" text-anchor="'+anc+'">'+hhmm(e.m)+'</text>';});
 var cx=X(S.tm),cy=Y(lvl(S.k,S.tm));
-s+='<line class="cur" x1="'+cx+'" x2="'+cx+'" y1="'+mt+'" y2="'+(H-mb)+'"/><circle class="curhalo" cx="'+cx+'" cy="'+cy+'" r="9"/><circle class="curdot" cx="'+cx+'" cy="'+cy+'" r="4.8"/></svg>';return s;}
+s+='<line class="cur" x1="'+cx+'" x2="'+cx+'" y1="'+mt+'" y2="'+(H-mb)+'"/><circle class="curdot" cx="'+cx+'" cy="'+cy+'" r="5"/></svg>';return s;}
 
 function renderEvents(){var d=D[S.k],L=t();var all=[];d.hi.forEach(function(e){all.push({m:e.m,v:e.v,t:"H"});});d.lo.forEach(function(e){all.push({m:e.m,v:e.v,t:"L"});});all.sort(function(a,b){return a.m-b.m;});
-var win=windows(S.k,function(v){return v>=TH;});var html="";
+var win=afloatW(S.k);var html="";
 all.forEach(function(e){var note="";
 if(e.t==="H"){var w=win.filter(function(r){return r[0]<=e.m&&e.m<=r[1];})[0];note=w?L.afloatWin(hhmm(w[0]),hhmm(Math.min(w[1],1439))):L.noAfloat;}
 else{note=L.walkAround(hhmm(Math.max(0,e.m-LOWBAND)),hhmm(Math.min(1439,e.m+LOWBAND)));}
-html+='<div class="ev"><span class="pill '+e.t+'">'+(e.t==="H"?L.high:L.low)+'</span><div class="t">'+hhmm(e.m)+'<span>'+e.v+' cm</span></div><p>'+note+'</p></div>';});
+html+='<div class="ev"><span class="ty"><i class="dot '+(e.t==="H"?"f":"w")+'"></i>'+(e.t==="H"?L.high:L.low)+'</span><div class="t">'+hhmm(e.m)+'<span>'+e.v+' cm</span></div><p>'+note+'</p></div>';});
 $("events").innerHTML=html;}
-
 
 function skyBand(m){var h=m/60;
 if(h<5)return{a:"#040b16",b:"#0e203d",c:"#1c3b66",m1:"#0c2038",m2:"#081629",m3:"#06111e",sea:"#0c2c4a",sea2:"#051523",star:1,glow:"#88b6eb",rim:"#5278a8"};
@@ -408,7 +598,7 @@ var body=day
   :'<circle cx="'+bx+'" cy="'+by+'" r="44" fill="url(#gl)" opacity=".78"/><circle cx="'+bx+'" cy="'+by+'" r="9.5" fill="#f4f1de"/><circle cx="'+(bx-2.5)+'" cy="'+(by-2)+'" r="2" fill="#d9d5bc" opacity=".45"/><circle cx="'+(bx+3)+'" cy="'+(by+2.5)+'" r="1.4" fill="#d9d5bc" opacity=".35"/>';
 var star="";if(c.star){[[26,28],[68,54],[118,22],[168,62],[204,34],[248,50],[296,74],[332,64],[92,88],[18,104],[144,44],[266,92]].forEach(function(p,i){star+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i%4===0?1.35:.95)+'" fill="#fff" opacity="'+(i%2?.5:.85)+'"/>';});}
 var clouds=day?'<g fill="#fff" opacity="'+(h>=7.5&&h<16?.16:.1)+'"><ellipse cx="78" cy="64" rx="46" ry="7"/><ellipse cx="272" cy="48" rx="42" ry="6"/><ellipse cx="176" cy="82" rx="34" ry="4.5"/></g>':'';
-var s='<svg viewBox="0 0 360 380" role="img" aria-label="Illustration of the torii at '+Math.round(v)+' cm"><defs>'
+var s='<svg viewBox="0 0 360 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the torii at '+Math.round(v)+' cm"><defs>'
 +'<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c.a+'"/><stop offset=".36" stop-color="'+c.b+'"/><stop offset=".68" stop-color="'+c.c+'"/></linearGradient>'
 +'<linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c.sea+'"/><stop offset="1" stop-color="'+c.sea2+'"/></linearGradient>'
 +'<linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b489"/><stop offset=".12" stop-color="#e4d5b6"/><stop offset=".38" stop-color="#c7b288"/><stop offset="1" stop-color="#837351"/></linearGradient>'
@@ -457,40 +647,43 @@ $("tm").value=S.tm;$("tmout").textContent=hhmm(S.tm);
 $("nowbtn").hidden=!isToday();
 $("lvlnum").textContent=v;$("lvlunit").textContent=L.level;
 var up=lvl(S.k,Math.min(1439,S.tm+15))-lvl(S.k,Math.max(0,S.tm-15));$("trend").textContent=(up>=0?"↑ "+L.rising:"↓ "+L.falling);
-var near=d.lo.filter(function(e){return Math.abs(e.m-S.tm)<=LOWBAND;})[0];
-var mood=$("mood");mood.className="mood";
-if(v>=TH){mood.classList.add("afloat");$("moodtxt").textContent=L.moodAfloat;$("headline").textContent=L.hAfloat;$("sub").textContent=L.sAfloat(v);}
-else if(near){mood.classList.add("walk");$("moodtxt").textContent=L.moodWalk;$("headline").textContent=L.hWalk;$("sub").textContent=L.sWalk(hhmm(near.m),near.v);}
-else{var nx=extremes(S.k).filter(function(e){return e.m>S.tm;})[0];mood.classList.add("moving");$("moodtxt").textContent=L.moodMoving;$("headline").textContent=L.hMoving;$("sub").textContent=nx?L.sMoving(up>=0,hhmm(nx.m),nx.v,nx.t):"";}
+var near=d.lo.filter(function(e){return Math.abs(e.m-S.tm)<=LOWBAND;})[0];var dot=$("mooddot");
+if(v>=TH){dot.className="dot f";$("moodtxt").textContent=L.moodAfloat;$("headline").textContent=L.hAfloat;$("sub").textContent=L.sAfloat(v);}
+else if(near){dot.className="dot w";$("moodtxt").textContent=L.moodWalk;$("headline").textContent=L.hWalk;$("sub").textContent=L.sWalk(hhmm(near.m),near.v);}
+else{var nx=extremes(S.k).filter(function(e){return e.m>S.tm;})[0];dot.className="dot n";$("moodtxt").textContent=L.moodMoving;$("headline").textContent=L.hMoving;$("sub").textContent=nx?L.sMoving(up>=0,hhmm(nx.m),nx.v,nx.t):"";}
 $("chart").innerHTML=chartSVG();tweenHero();}
 
-function renderAll(){renderStatic();renderDays();renderEvents();renderStatus();}
-function defaultTime(){if(isToday())return Math.max(300,Math.min(1260,Math.round(todayInfo.min/10)*10));return 600;}
-function setDay(k){S.k=k;S.tm=defaultTime();renderAll();}
+function renderDay(){renderDays();renderAnswers();renderEvents();renderWeek();renderStatus();}
+function renderAll(){renderStatic();renderDay();}
+function defaultTime(){if(isToday())return Math.round(todayInfo.min/10)*10%1440;return 600;}
+function setDay(k){S.k=k;S.tm=defaultTime();renderDay();}
 
-function start(saved){S.k=pickStart();S.tm=defaultTime();
-if(saved&&D[saved.k]){S.k=saved.k;S.tm=saved.tm||S.tm;}
-try{var l=saved&&saved.lang||localStorage.getItem("miyajima-lang");if(l==="ja"||l==="en")S.lang=l;else if((navigator.language||"").slice(0,2)==="ja")S.lang="ja";}catch(e){if((navigator.language||"").slice(0,2)==="ja")S.lang="ja";}
+function start(){S.k=pickStart();S.tm=defaultTime();
+try{var l=localStorage.getItem("miyajima-lang");if(l==="ja"||l==="en")S.lang=l;else if((navigator.language||"").slice(0,2)==="ja")S.lang="ja";}catch(e){if((navigator.language||"").slice(0,2)==="ja")S.lang="ja";}
 renderAll();
 $("days").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b)setDay(b.getAttribute("data-k"));});
+$("weeklist").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(b){setDay(b.getAttribute("data-k"));$("today").scrollIntoView({behavior:"smooth"});}});
 $("prev").addEventListener("click",function(){var i=idx(S.k);if(i>0)setDay(KEYS[i-1]);});
 $("next").addEventListener("click",function(){var i=idx(S.k);if(i<KEYS.length-1)setDay(KEYS[i+1]);});
+$("todaybtn").addEventListener("click",function(){if(D[todayInfo.key])setDay(todayInfo.key);});
 $("tm").addEventListener("input",function(e){S.tm=+e.target.value;renderStatus();});
 $("nowbtn").addEventListener("click",function(){S.tm=defaultTime();renderStatus();});
 document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){S.lang=b.getAttribute("data-lang");try{localStorage.setItem("miyajima-lang",S.lang);}catch(e){}renderAll();});});
+setInterval(function(){todayInfo=tokyoNow();renderLive();},60000);
 }
-start(null);
+start();
 })();
 </script>
 <script>
 (function(){
+var top=document.getElementById("top"),hero=document.querySelector(".hero");
+function onScroll(){top.classList.toggle("solid",scrollY>Math.max(40,hero.offsetHeight-80));}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
 var red=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-var io=("IntersectionObserver" in window&&!red)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.08}):null;
-function rv(){if(!io)return;var l=document.querySelectorAll(".sec-h:not(.rv),.photo:not(.top):not(.rv),.wrap .card:not(.rv),.news:not(.rv)");
-for(var i=0;i<l.length;i++){l[i].classList.add("rv");io.observe(l[i]);}}
-rv();var t;if("MutationObserver" in window){new MutationObserver(function(){clearTimeout(t);t=setTimeout(rv,60);}).observe(document.getElementById("app"),{childList:true,subtree:true});}
-var img=document.getElementById("topimg"),tk=false;
-if(img&&!red){addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){var y=Math.min(scrollY,400);img.style.transform="translateY("+(y*0.25)+"px) scale(1.08)";tk=false;});},{passive:true});}
+if(red||!("IntersectionObserver" in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.06});
+function rv(){document.querySelectorAll(".sh:not(.rv),.gd:not(.rv),.stage:not(.rv),.tab:not(.rv)").forEach(function(el){el.classList.add("rv");io.observe(el);});}
+rv();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(rv,80);}).observe(document.getElementById("guide"),{childList:true});
 })();
 </script>
 </body>

@@ -83,13 +83,15 @@ def head(title, desc, url, extra=""):
             f'<link rel="alternate" type="application/rss+xml" title="Miyajimap tide feed" href="{SITE}/feed.xml">{extra}')
 
 FULLMON = ["January","February","March","April","May","June","July","August","September","October","November","December"]
-CSS = ("body{font:16px/1.7 system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2f4;color:#1e2a33;margin:0}"
-       "header{background:#12354a;border-bottom:3px solid #c4301c;padding:12px 18px}header a{color:#fff;text-decoration:none;font-weight:700}"
-       "main{max-width:720px;margin:0 auto;background:#fff;padding:24px 20px 32px;min-height:80vh}"
-       "h1{font-family:Georgia,serif;font-size:1.7rem;line-height:1.25;margin:.2em 0 .5em;color:#12354a}h2{font-size:1.15rem;margin:1.6em 0 .4em;border-bottom:2px solid #c4301c;padding-bottom:4px}"
-       "table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:7px 6px;border-top:1px solid #dde4e8;text-align:left;font-size:.95rem}th{background:#f3f6f8}"
-       "a{color:#1b6a8a}.note{font-size:.8rem;color:#5f6b76}.cta{display:inline-block;background:#c4301c;color:#fff;padding:10px 16px;text-decoration:none;font-weight:700;margin:8px 0}"
-       "nav.pn{display:flex;justify-content:space-between;margin-top:18px}")
+CSS = (":root{--ink:#0b1d26;--text:#14212a;--muted:#5d6b74;--line:#e3e8eb;--red:#e0442b;--sea:#2a7fae;--wash:#f4f6f7}"
+       "*{box-sizing:border-box}body{margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;background:#fff;color:var(--text);-webkit-font-smoothing:antialiased}"
+       "header{background:var(--ink);padding:14px 20px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:9px}header a i{width:9px;height:9px;background:var(--red);border-radius:1px}"
+       "main{max-width:760px;margin:0 auto;padding:28px 20px 56px}"
+       "h1{font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.03em;margin:.3em 0 .5em}h2{font-size:22px;letter-spacing:-.02em;margin:2em 0 .5em}"
+       "table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);text-align:left;font-size:14px}th{font-size:12px;color:var(--muted);font-weight:600}"
+       ".wide{overflow-x:auto}a{color:var(--sea)}.note{font-size:12px;color:var(--muted)}"
+       ".cta{display:inline-block;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;margin:18px 0 6px}"
+       "nav.pn{display:flex;justify-content:space-between;margin-top:22px;font-size:14px}")
 
 def afloat_ranges(h):
     rs, st = [], None
@@ -105,7 +107,7 @@ def fmt_ranges(rs):
 def page(title, desc, url, body, extra_ld=""):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{html.escape(title)}</title><meta name="robots" content="index,follow,max-image-preview:large">{head(title, desc, url, extra_ld)}<style>{CSS}</style></head><body>'
-            f'<header><a href="{SITE}/">Miyajimap</a></header><main>{body}</main></body></html>')
+            f'<header><a href="{SITE}/"><i></i>Miyajimap</a></header><main>{body}</main></body></html>')
 
 def crumb_ld(items):
     el = ",".join('{"@type":"ListItem","position":%d,"name":"%s","item":"%s"}' % (i + 1, n, u) for i, (n, u) in enumerate(items))
@@ -147,7 +149,7 @@ def month_page(ym, days, prevm, nextm):
     body = (f'<p class="note"><a href="{SITE}/">Home</a> &rsaquo; {name}</p><h1>Miyajima tide times: {name}</h1>'
             f'<p>High and low tide for each day, from Japan Meteorological Agency predictions for Hiroshima. The last column shows the hours when the level is 250 cm or more (an unofficial rule of thumb for the torii looking afloat).</p>'
             f'<p><b>Highest tides this month:</b> {bl}.</p>'
-            f'<table><tr><th>Day</th><th>High tide</th><th>Low tide</th><th>Peak</th><th>Afloat (250 cm+)</th></tr>{trs}</table>'
+            f'<div class="wide"><table><tr><th>Day</th><th>High tide</th><th>Low tide</th><th>Peak</th><th>Afloat (250 cm+)</th></tr>{trs}</table></div>'
             f'<a class="cta" href="{SITE}/">Interactive torii view for any day</a><nav class="pn">{nav}</nav>'
             f'<p class="note">Hiroshima port predictions run slightly later than Itsukushima. Always check the shrine or Miyajima Tourism Association tide table before you go.</p>')
     return page(title, desc, url, body, crumb_ld([("Miyajimap", SITE + "/"), (name, url)]))
