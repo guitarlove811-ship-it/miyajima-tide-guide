@@ -79,8 +79,8 @@ def decode(row):
 def head(title, desc, url, extra=""):
     t, d = html.escape(title), html.escape(desc)
     return (f'<meta name="description" content="{d}"><link rel="canonical" href="{url}">'
-            f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Torii_and_Itsukushima_Shrine.jpg?width=1200"><meta name="twitter:card" content="summary_large_image">'
-            f'<link rel="alternate" type="application/rss+xml" title="Miyajima tide feed" href="{SITE}/feed.xml">{extra}')
+            f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:site_name" content="Miyajimap"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Torii_and_Itsukushima_Shrine.jpg?width=1200"><meta name="twitter:card" content="summary_large_image">'
+            f'<link rel="alternate" type="application/rss+xml" title="Miyajimap tide feed" href="{SITE}/feed.xml">{extra}')
 
 FULLMON = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 CSS = ("body{font:16px/1.7 system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2f4;color:#1e2a33;margin:0}"
@@ -105,7 +105,7 @@ def fmt_ranges(rs):
 def page(title, desc, url, body, extra_ld=""):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{html.escape(title)}</title><meta name="robots" content="index,follow,max-image-preview:large">{head(title, desc, url, extra_ld)}<style>{CSS}</style></head><body>'
-            f'<header><a href="{SITE}/">Miyajima tide guide</a></header><main>{body}</main></body></html>')
+            f'<header><a href="{SITE}/">Miyajimap</a></header><main>{body}</main></body></html>')
 
 def crumb_ld(items):
     el = ",".join('{"@type":"ListItem","position":%d,"name":"%s","item":"%s"}' % (i + 1, n, u) for i, (n, u) in enumerate(items))
@@ -129,7 +129,7 @@ def day_page(k, h, hi, lo, prev, nxt):
             f'<a class="cta" href="{SITE}/">Interactive torii view, food, ropeway and Japanese phrases</a>'
             f'<h2>More Miyajima tide times</h2><p><a href="{mon}">All of {FULLMON[m-1]} {y}</a> &middot; <a href="{SITE}/">Today</a></p><nav class="pn">{nav}</nav>'
             f'<p class="note">Tide data: Japan Meteorological Agency (Hiroshima station, predictions), reprocessed. The 250 cm line is an unofficial rule of thumb. Check official sites before you go.</p>')
-    return page(title, desc, url, body, crumb_ld([("Miyajima tide guide", SITE + "/"), (f"{FULLMON[m-1]} {y}", mon), (label, url)]))
+    return page(title, desc, url, body, crumb_ld([("Miyajimap", SITE + "/"), (f"{FULLMON[m-1]} {y}", mon), (label, url)]))
 
 def month_page(ym, days, prevm, nextm):
     y, m = int(ym[:4]), int(ym[5:]); name = f"{FULLMON[m-1]} {y}"
@@ -150,7 +150,7 @@ def month_page(ym, days, prevm, nextm):
             f'<table><tr><th>Day</th><th>High tide</th><th>Low tide</th><th>Peak</th><th>Afloat (250 cm+)</th></tr>{trs}</table>'
             f'<a class="cta" href="{SITE}/">Interactive torii view for any day</a><nav class="pn">{nav}</nav>'
             f'<p class="note">Hiroshima port predictions run slightly later than Itsukushima. Always check the shrine or Miyajima Tourism Association tide table before you go.</p>')
-    return page(title, desc, url, body, crumb_ld([("Miyajima tide guide", SITE + "/"), (name, url)]))
+    return page(title, desc, url, body, crumb_ld([("Miyajimap", SITE + "/"), (name, url)]))
 
 def main():
     rows = load_rows(); dec = {k: decode(v) for k, v in rows.items()}; keys = list(dec)
@@ -158,9 +158,9 @@ def main():
     t = open(os.path.join(ROOT, "template.html"), encoding="utf8").read().replace("__TIDE_DATA__", data)
     news = load_news(); t = t.replace("__NEWS__", news_html(news))
     first, last = keys[0], keys[-1]
-    title = "Miyajima Tide Times & Torii Gate Guide: When Is the Itsukushima Torii Afloat?"
+    title = "Miyajimap: Miyajima Tide Times & Torii Gate Guide (When Is the Torii Afloat?)"
     desc = "Daily Miyajima tide times through 2027 and when the Itsukushima floating torii gate is in the water, plus food, ropeway and easy Japanese tips for visitors."
-    ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Miyajima tide guide","url":"%s/","inLanguage":["en","ja"]}</script>' % SITE + '<script type="application/ld+json">' + FAQLD + '</script>'
+    ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Miyajimap","alternateName":["ミヤジマップ","Miyajima tide guide"],"url":"%s/","inLanguage":["en","ja"]}</script>' % SITE + '<script type="application/ld+json">' + FAQLD + '</script>'
     t = re.sub(r"<title>.*?</title>", "", t, flags=re.S).replace("<head>", f"<head><title>{html.escape(title)}</title>{head(title, desc, SITE + '/', ld)}<meta name=\"robots\" content=\"index,follow,max-image-preview:large\">", 1)
     os.makedirs(OUT, exist_ok=True); open(os.path.join(OUT, "index.html"), "w", encoding="utf8").write(t)
     urls = [SITE + "/"]; items = []; months = {}; today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y%m%d")
@@ -182,7 +182,7 @@ def main():
     idx = open(os.path.join(OUT, "index.html"), encoding="utf8").read().replace("__MONTHS__", ml)
     open(os.path.join(OUT, "index.html"), "w", encoding="utf8").write(idx)
     now = dt.datetime.now(dt.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
-    open(os.path.join(OUT, "feed.xml"), "w", encoding="utf8").write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Miyajima tide feed</title><link>{SITE}/</link><description>Daily Miyajima (Itsukushima) high and low tide times. Data: Japan Meteorological Agency.</description><language>en</language><lastBuildDate>{now}</lastBuildDate>{"".join(items)}</channel></rss>')
+    open(os.path.join(OUT, "feed.xml"), "w", encoding="utf8").write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Miyajimap tide feed</title><link>{SITE}/</link><description>Daily Miyajima (Itsukushima) high and low tide times. Data: Japan Meteorological Agency.</description><language>en</language><lastBuildDate>{now}</lastBuildDate>{"".join(items)}</channel></rss>')
     mod = dt.date.today().isoformat()
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{mod}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

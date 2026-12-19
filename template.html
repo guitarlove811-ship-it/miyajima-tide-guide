@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Miyajima tide guide</title>
+<title>Miyajimap</title>
 <meta name="claude:search" content="A phone-sized tide guide for Miyajima and the Itsukushima Shrine torii in Hiroshima. An illustrated torii rises and sinks with the tide as you pick a day and time of visit. Shows high and low tide times, a tide chart, and basic ferry and fee info. English and Japanese. Also called a tide table or tide timetable.">
 <style>
 :root{--bg:#f5f0e6;--card:#fff;--ink:#1e2a33;--muted:#5f6b76;--line:#e3d9c6;--sea:#1b6a8a;--vermilion:#c4301c;--sand:#e8dcc2;--wash:#faf6ee;
@@ -221,7 +221,7 @@ RAW.forEach(function(line){var p=line.split("|");var k=p[0];D[k]={k:k,h:p[1].spl
 var DOW_EN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DOW_JA=["日","月","火","水","木","金","土"];
 var MON_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var T={
-en:{eyebrow:"Miyajima · Itsukushima Shrine",title:"Miyajima Tide Guide",
+en:{eyebrow:"Miyajima · Itsukushima Shrine",title:"Miyajimap Tide Guide",
 badge:function(a,b){return"Prototype. Predicted tides for "+a+" to "+b+".";},
 prev:"Previous day",next:"Next day",tmLabel:"Time of visit",nowBtn:"Now",level:"cm",
 rising:"Rising",falling:"Falling",
@@ -251,7 +251,7 @@ foot:"Tide data: Japan Meteorological Agency tide tables (Hiroshima station, ast
 outOfRange:function(a,b){return"Today is outside the data range ("+a+" to "+b+"). Showing the nearest day.";},
 dayLabel:function(y,m,d,w){return DOW_EN[w]+" "+d+" "+MON_EN[m-1]+" "+y;},
 dateShort:function(y,m,d){return d+" "+MON_EN[m-1]+" "+y;}},
-ja:{eyebrow:"宮島 · 嚴島神社",title:"宮島 大鳥居 潮位ガイド",
+ja:{eyebrow:"宮島 · 嚴島神社",title:"ミヤジマップ 大鳥居 潮位ガイド",
 badge:function(a,b){return"試作版です。"+a+"〜"+b+"の予測潮位を表示します。";},
 prev:"前の日",next:"次の日",tmLabel:"訪れる時刻",nowBtn:"いま",level:"cm",
 rising:"上げ潮",falling:"下げ潮",
