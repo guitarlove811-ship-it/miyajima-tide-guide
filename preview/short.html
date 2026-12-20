@@ -101,7 +101,7 @@ section.s.wash{background:var(--wash);border-top:0}
 .stage svg{display:block;width:100%;height:100%}
 .cap{position:absolute;right:10px;bottom:10px;font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.4);color:#fff}
 .state{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted);margin:0}
-.state .dot{width:8px;height:8px}
+.state .dot{width:8px;height:8px}.state .dot.n,.ty .dot.n{background:#b8c2c8}
 .lvl{display:flex;align-items:baseline;gap:8px;margin:10px 0 0;font-variant-numeric:tabular-nums}
 .lvl b{font-size:clamp(56px,14vw,88px);line-height:.95;font-weight:200;letter-spacing:-.045em}
 .lvl span{font-size:14px;color:var(--muted)}
@@ -327,7 +327,6 @@ footer a{color:#fff}
 </footer>
 
 <script id="tide-data" type="text/plain">
-20261219|117,149,186,219,244,254,247,224,193,164,143,136,147,174,210,243,266,276,267,238,195,149,110,83|H:0506/254;1704/276|L:1056/136;2348/76
 20261220|76,94,133,180,223,257,277,274,250,216,183,155,139,144,171,208,242,266,277,268,232,181,130,86|H:0623/279;1806/278|L:1219/138
 20261221|55,48,73,123,181,234,278,304,302,273,233,194,159,135,138,168,209,245,271,283,269,225,165,108|H:0725/307;1902/283|L:0045/47;1325/133
 20261222|60,25,21,57,120,187,249,301,330,324,288,243,197,155,128,133,170,215,253,281,291,269,215,147|H:0819/332;1954/291|L:0137/18;1421/125
@@ -348,6 +347,7 @@ footer a{color:#fff}
 20270106|112,69,40,37,67,121,182,240,287,313,309,279,238,195,155,132,138,168,207,241,264,269,246,199|H:0921/315;2042/270|L:0235/34;1519/131
 20270107|142,90,47,24,35,79,143,207,265,308,322,303,263,216,170,133,121,142,183,226,260,279,274,236|H:0955/322;2120/281|L:0314/23;1552/121
 20270108|178,118,66,28,16,44,103,172,236,290,323,320,286,239,190,144,115,119,156,205,247,278,289,269|H:1026/326;2155/289|L:0349/15;1623/112
+20270109|217,153,93,44,14,19,66,135,204,265,312,328,307,261,211,161,120,104,128,178,227,266,291,290|H:1056/329;2230/295|L:0423/11;1654/104
 </script>
 <script>
 (function(){
@@ -702,7 +702,7 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 var red=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 if(red||!("IntersectionObserver" in window))return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.06});
-function rv(){document.querySelectorAll(".sh:not(.rv),.gd:not(.rv),.stage:not(.rv),.tab:not(.rv)").forEach(function(el){el.classList.add("rv");io.observe(el);});}
+function rv(){document.querySelectorAll(".sh:not(.rv),.gd:not(.rv)").forEach(function(el){el.classList.add("rv");io.observe(el);});}
 rv();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(rv,80);}).observe(document.getElementById("guide"),{childList:true});
 })();
 </script>
