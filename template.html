@@ -125,6 +125,7 @@ svg.ch{width:100%;height:auto;display:block;overflow:visible}
 .g{stroke:var(--line);stroke-width:1}.ax{fill:#8a979f;font:11px var(--sans);font-variant-numeric:tabular-nums}
 .curve{fill:none;stroke:var(--sea-d);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.area{fill:url(#ga)}
 .band-l{fill:rgba(216,178,110,.18)}.nightb{fill:rgba(11,29,38,.045)}
+.thw{stroke:#b88a3e;stroke-width:1;stroke-dasharray:2 4}.thwl{fill:#9a7230;font:600 10.5px var(--sans);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .th{stroke:var(--red);stroke-width:1;stroke-dasharray:2 4}.thl{fill:var(--red);font:600 10.5px var(--sans);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .pt{fill:#fff;stroke:var(--sea-d);stroke-width:2}.pl{fill:var(--text);font:600 11px var(--sans);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .cur{stroke:var(--red);stroke-width:1.3}.curdot{fill:var(--red);stroke:#fff;stroke-width:2.2}
@@ -203,9 +204,7 @@ footer .brand{color:#fff;margin-bottom:16px}
 footer p{margin:0 0 10px;max-width:60em}
 footer a{color:#fff}
 
-.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.pulse{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -303,7 +302,7 @@ footer a{color:#fff}
     <div class="sh"><h2>Miyajima tide FAQ</h2></div>
     <div class="faq">
       <details open><summary>When is the Miyajima torii gate surrounded by water?</summary><p>Around high tide. As an unofficial rule of thumb, when the tide level at Hiroshima port is about 250 cm or more, the shrine and torii look like they float. This page shows the level for every hour of every day.</p></details>
-      <details><summary>Can you walk to the torii gate?</summary><p>At low tide the sea draws back and visitors can usually walk out on the sand to the base of the gate. Check the low-tide time for your day and be back before the water returns.</p></details>
+      <details><summary>Can you walk to the torii gate?</summary><p>Yes, when the water is low enough. The Miyajima Tourism Association gives about 100 cm or less (Hiroshima port tide table) as the level for walking to the base of the gate. Some low tides stay above that, so check the walk-out window for your day and be back before the water returns.</p></details>
       <details><summary>How many high and low tides are there each day?</summary><p>Usually two high tides and two low tides, about six hours apart. The exact times shift every day, so check the table for your date.</p></details>
       <details><summary>Where does the tide data come from?</summary><p>From the Japan Meteorological Agency tide tables for Hiroshima (predictions). Itsukushima runs slightly earlier than Hiroshima port, and real water levels also depend on weather.</p></details>
     </div>
@@ -347,17 +346,17 @@ live:function(t,v,s){return"Now "+t+" · "+v+" cm · "+s;},
 badge:function(a,b){return"Predicted tides for "+a+" to "+b+".";},
 prev:"Previous day",next:"Next day",todayBtn:"Today",tmLabel:"Time of visit",nowBtn:"Now",level:"cm",
 rising:"rising",falling:"falling",
-moodAfloat:"Floating",moodWalk:"Low water",moodMoving:"Tide moving",
+moodAfloat:"Floating",moodWalk:"Walkable",moodMoving:"Tide moving",
 kFloat:"Floating torii",kWalk:"Walk to the gate",
 dFloat:"Water at 250 cm or more. The shrine and torii stand in the sea.",
 noFloat:"Not today",dNoFloat:"The water stays under 250 cm, so the shrine is only partly in the sea.",
-dWalk:function(t,v){return"Around low tide at "+t+" ("+v+" cm). Sand near the torii is likely, a rough guess. The sea comes back.";},
-noWalk:"No low tide",
-lgF:"Floating",lgW:"Walkable (rough guess)",lgN:"Night",sun:function(a,b){return"Sunrise "+a+" · Sunset "+b;},
+dWalk:function(t,v){return"Water at 100 cm or less, the Miyajima Tourism Association's guide for walking to the gate. Lowest at "+t+" ("+v+" cm). The sea comes back.";},
+noWalk:"Not today",nightOnly:"Only after dark today.",dNoWalk:function(v){return"The lowest water is about "+v+" cm, above the 100 cm guide, so you can't walk out to the torii.";},
+lgF:"Floating",lgW:"Walkable (100 cm or less)",lgN:"Night",sun:function(a,b){return"Sunrise "+a+" · Sunset "+b;},
 hAfloat:"The shrine looks like it floats",
 sAfloat:function(v){return"Water level is about "+v+" cm. At 250 cm or more the shrine and torii stand in the sea (unofficial rule of thumb).";},
-hWalk:"Low water: the torii may stand on sand",
-sWalk:function(t,v){return"Low tide is at "+t+" ("+v+" cm). Around this time the sand near the torii is likely to be exposed. This is a rough guess, not an official rule. Follow signs on site; the sea comes back.";},
+hWalk:"You can walk out to the torii",
+sWalk:function(t,v){return"Water level is about "+v+" cm. At 100 cm or less you can usually walk on the sand to the base of the gate (Miyajima Tourism Association guide). Lowest at "+t+". Follow signs on site; the sea comes back.";},
 hMoving:"Water is on the move",
 sMoving:function(dir,t,v,type){return(type==="H"?"Heading to high tide at ":"Heading to low tide at ")+t+" ("+v+" cm).";},
 seeTitle:"See it at your time",seeLead:"Drag the time. The torii rises and sinks with the predicted tide.",
@@ -366,7 +365,7 @@ chartTitle:"Water level through the day (cm)",line250:"250 cm · floating",illus
 listTitle:"High and low tides",high:"High",low:"Low",
 afloatWin:function(a,b){return"Looks afloat roughly "+a+" to "+b+".";},
 noAfloat:"Stays under 250 cm, so the shrine is only partly in the water.",
-walkAround:function(a,b){return"Likely sand around the torii about "+a+" to "+b+" (rough guess).";},
+walkAround:function(a,b){return"Walkable roughly "+a+" to "+b+" (100 cm or less).";},noWalkLow:"Stays above 100 cm, so you can't walk out to the torii.",line100:"100 cm · walk",
 weekTitle:"The week ahead",weekLead:"Daylight windows for the next 7 days. Tap a day to open it.",
 wkFloat:"Floating",wkWalk:"Walk",wkNone:"none in daylight",best:"Best",
 planTitle:"Plan your day on the island",planLead:"Food, the walk around the island, the ropeway and a few words of Japanese.",
@@ -380,7 +379,7 @@ facts:[
 nav:[["today","Today"],["week","Week"],["plan","Plan"],["faq","FAQ"]],
 guideNote:"Checked Dec 2026 on official sites and travel guides. Hours and fares change: confirm before you go.",
 guide:[{"id": "eat", "t": "Eat on the island", "items": ["Try three things: <b>grilled oysters</b>, <b>anago-meshi</b> (grilled sea eel on rice) and <b>momiji manju</b> (maple-leaf cakes; fried on a stick = <b>age-momiji</b>).", "<b>Omotesando</b>, a 350 m covered street from the pier to the shrine, has stalls, eel restaurants and sweets.", "Many stalls close around 5 pm (travel sites). Eat before you head back.", "Most dishes contain seafood or wheat: see the allergy phrase below. Deer grab food and paper, so keep both in your bag."]}, {"id": "explore", "glance": [["Shrine", "¥300 adults · 6:30–17:00 in December"], ["Senjokaku", "8:30–16:30 all year"], ["Daisho-in", "Free · 8:00–17:00"], ["Time needed", "4–6 hours (more with Mt. Misen)"]], "t": "Getting around the island", "items": ["Pier to shrine: about 10 minutes on foot along the sea.", "Plan 4 to 6 hours. A simple route: shrine in the morning, lunch on Omotesando, then Daisho-in or the ropeway.", "<b>Senjokaku</b> is a huge wooden hall. <b>Mt. Misen</b> takes 1.5 to 2.5 hours on foot from town, or take the ropeway.", "Do not feed the wild deer."]}, {"id": "ropeway", "glance": [["Ride time", "About 15 min up (2 lines)"], ["Hours", "Up 9:00–16:00 · Down 9:20–16:30"], ["Fare", "Adult round trip ¥2,000 · one way ¥1,100 · child ¥1,000 round trip"], ["Pay", "Card, IC card, PayPay at the bottom only"]], "notice": "Closes in strong wind or thunder, and for maintenance twice a year. One travel site reports 18 Jan to 1 Mar 2027: confirm on the official site.", "t": "Miyajima Ropeway (Mt. Misen)", "items": ["Two lines: Momijidani → Kayatani (about 10 min, change cars) → Shishiiwa (about 4 min).", "Free shuttle bus to Momijidani Station (about 3 min ride). On foot from the pier: about 20 to 25 min.", "Last car down is 16:30. If you miss it, you walk down.", "The summit is about 30 min on foot from Shishiiwa. The Shishiiwa viewpoint is good too."]}, {"id": "japanese", "t": "Easy Japanese", "phrases": [["ありがとうございます", "Arigatō gozaimasu", "Thank you"], ["すみません", "Sumimasen", "Excuse me / sorry"], ["これをください", "Kore o kudasai", "This one, please"], ["いくらですか", "Ikura desu ka", "How much is it?"], ["カードは使えますか", "Kādo wa tsukaemasu ka", "Can I pay by card?"], ["トイレはどこですか", "Toire wa doko desu ka", "Where is the toilet?"], ["ロープウェーの乗り場はどこですか", "Rōpuwē no noriba wa doko desu ka", "Where is the ropeway?"], ["次のフェリーは何時ですか", "Tsugi no ferī wa nanji desu ka", "What time is the next ferry?"], ["写真を撮ってもいいですか", "Shashin o totte mo ii desu ka", "May I take a photo?"], ["牡蠣アレルギーがあります", "Kaki arerugī ga arimasu", "I am allergic to oysters"], ["おいしい！", "Oishii!", "Delicious!"]], "signs": [["大鳥居", "Ō-torii", "The big torii gate"], ["厳島神社", "Itsukushima Jinja", "Itsukushima Shrine"], ["弥山", "Misen", "Mt. Misen"], ["乗り場", "Noriba", "Boarding point"], ["入口 / 出口", "Iriguchi / Deguchi", "Entrance / Exit"], ["満潮 / 干潮", "Manchō / Kanchō", "High tide / Low tide"]], "signsTitle": "Words you will see"}],
-foot:"Tide data: Japan Meteorological Agency tide tables (Hiroshima station, astronomical predictions), reprocessed for this page. Levels are in cm above the chart datum used in the table. Real water levels shift with weather and pressure, and Itsukushima port runs slightly earlier than Hiroshima port. Fees checked in December 2026; confirm on official sites before you go. The 250 cm line and the low-tide windows are rough guides, not official thresholds.",
+foot:"Tide data: Japan Meteorological Agency tide tables (Hiroshima station, astronomical predictions), reprocessed for this page. Levels are in cm above the chart datum used in the table. Real water levels shift with weather and pressure, and Itsukushima port runs slightly earlier than Hiroshima port. Fees checked in December 2026; confirm on official sites before you go. The 250 cm line is an unofficial rule of thumb; the 100 cm walking guide is from the Miyajima Tourism Association. Both are guides, not guarantees.",
 outOfRange:function(a,b){return"Today is outside the data range ("+a+" to "+b+"). Showing the nearest day.";},
 dayLabel:function(y,m,d,w){return DOW_EN[w]+" "+d+" "+MON_EN[m-1]+" "+y;},
 dayShort:function(m,d,w){return DOW_EN[w]+" "+d+" "+MON_EN[m-1];},
@@ -391,17 +390,17 @@ live:function(t,v,s){return"いま "+t+" · "+v+"cm · "+s;},
 badge:function(a,b){return a+"〜"+b+"の予測潮位を表示しています。";},
 prev:"前の日",next:"次の日",todayBtn:"今日",tmLabel:"訪れる時刻",nowBtn:"いま",level:"cm",
 rising:"上げ潮",falling:"下げ潮",
-moodAfloat:"浮かんで見える",moodWalk:"引き潮",moodMoving:"潮が動いています",
+moodAfloat:"浮かんで見える",moodWalk:"歩いて行ける",moodMoving:"潮が動いています",
 kFloat:"海に浮かぶ大鳥居",kWalk:"歩いて大鳥居へ",
 dFloat:"潮位250cm以上。社殿と大鳥居が海の中に立つ姿になります。",
 noFloat:"今日はなし",dNoFloat:"潮位は250cmに届かず、社殿は一部だけ海に浸かります。",
-dWalk:function(t,v){return"干潮 "+t+"（"+v+"cm）の前後。大鳥居の周りに砂が出そうな時間（推測）。潮は戻ってきます。";},
-noWalk:"干潮なし",
-lgF:"浮かんで見える",lgW:"歩けそう（推測）",lgN:"夜",sun:function(a,b){return"日の出 "+a+" · 日の入り "+b;},
+dWalk:function(t,v){return"潮位100cm以下（宮島観光協会の目安）で、大鳥居の根元まで歩けます。いちばん低いのは"+t+"（"+v+"cm）。潮は戻ってきます。";},
+noWalk:"今日は歩けません",nightOnly:"今日は暗い時間だけです。",dNoWalk:function(v){return"いちばん低くても約"+v+"cmで、目安の100cmより高いため、歩いて近づけません。";},
+lgF:"浮かんで見える",lgW:"歩いて行ける（100cm以下）",lgN:"夜",sun:function(a,b){return"日の出 "+a+" · 日の入り "+b;},
 hAfloat:"社殿が海に浮かんで見える時間帯",
 sAfloat:function(v){return"潮位は約"+v+"cmです。250cm以上で、社殿と大鳥居が海の中に立つ姿になります（公式ではない目安）。";},
-hWalk:"引き潮：大鳥居の足元に砂が出るかも",
-sWalk:function(t,v){return"干潮は"+t+"（"+v+"cm）です。この前後は大鳥居の周りの砂が出やすくなります。あくまで私の推測で、公式の基準ではありません。現地の案内に従ってください。潮は戻ってきます。";},
+hWalk:"大鳥居まで歩いて行けます",
+sWalk:function(t,v){return"潮位は約"+v+"cmです。100cm以下なら大鳥居の根元まで歩いて行けます（宮島観光協会の目安）。いちばん低いのは"+t+"。現地の案内に従ってください。潮は戻ってきます。";},
 hMoving:"潮が動いている時間帯",
 sMoving:function(dir,t,v,type){return(type==="H"?"満潮":"干潮")+"（"+t+"、"+v+"cm）に向かっています。";},
 seeTitle:"訪れる時刻で見る",seeLead:"時刻を動かすと、予測潮位に合わせて大鳥居の姿が変わります。",
@@ -410,7 +409,7 @@ chartTitle:"一日の潮位の変化（cm）",line250:"250cm・浮かんで見�
 listTitle:"満潮と干潮",high:"満潮",low:"干潮",
 afloatWin:function(a,b){return"およそ"+a+"〜"+b+"は浮かんで見えます。";},
 noAfloat:"潮位は250cmに届かず、社殿は一部だけ海に浸かります。",
-walkAround:function(a,b){return"大鳥居の周りに砂が出そうなのはおよそ"+a+"〜"+b+"（推測）。";},
+walkAround:function(a,b){return"およそ"+a+"〜"+b+"は歩いて行けます（100cm以下）。";},noWalkLow:"100cmより下がらないため、歩いて近づけません。",line100:"100cm・歩ける",
 weekTitle:"この先7日間",weekLead:"明るい時間の見どころ。日付を押すとその日を表示します。",
 wkFloat:"浮かぶ",wkWalk:"歩ける",wkNone:"明るいうちはなし",best:"おすすめ",
 planTitle:"島での1日を計画する",planLead:"食べもの、島の回り方、ロープウェー、やさしい日本語。",
@@ -424,13 +423,13 @@ facts:[
 nav:[["today","今日"],["week","7日間"],["plan","観光"],["faq","よくある質問"]],
 guideNote:"2026年12月に公式サイトと旅行ガイドで確認。時間・料金は変わるので、行く前に確認してください。",
 guide:[{"id": "eat", "t": "島で食べるもの", "items": ["名物は3つ。<b>焼き牡蠣</b>、<b>あなご飯</b>（焼き穴子をのせたごはん）、<b>もみじ饅頭</b>（串に刺して揚げたものは<b>揚げもみじ</b>）。", "<b>表参道商店街</b>は桟橋から神社までの約350mのアーケード。屋台、穴子の店、お菓子が並びます。", "屋台は午後5時ごろに閉まる店が多いそうです（旅行サイト）。帰る前に食べましょう。", "海産物と小麦を使う料理が多いです。アレルギーは下の文を見せてください。鹿は食べ物や紙を取るので、かばんにしまいます。"]}, {"id": "explore", "glance": [["嚴島神社", "大人300円 · 12月は6:30〜17:00"], ["千畳閣", "通年 8:30〜16:30"], ["大聖院", "無料 · 8:00〜17:00"], ["所要時間", "4〜6時間（弥山に登るならさらに）"]], "t": "島の回り方", "items": ["桟橋から神社まで、海沿いを歩いて約10分。", "目安は4〜6時間。午前に神社、昼は表参道で食事、そのあと大聖院かロープウェーが簡単です。", "<b>千畳閣</b>は大きな木造の建物。<b>弥山</b>は町から歩いて1.5〜2.5時間、ロープウェーなら短くなります。", "野生の鹿にえさはあげないでください。"]}, {"id": "ropeway", "glance": [["乗車時間", "上りで約15分（2路線）"], ["時間", "上り9:00〜16:00 · 下り9:20〜16:30"], ["料金", "大人 往復2,000円 · 片道1,100円 · 小学生 往復1,000円"], ["支払い", "カード・交通系IC・PayPay（麓の駅のみ）"]], "notice": "強風や雷で運休し、年2回は整備で休みます。旅行サイトでは2027年1月18日〜3月1日と伝えています。公式サイトで確認してください。", "t": "宮島ロープウエー（弥山）", "items": ["2路線：紅葉谷 → 榧谷（約10分、乗り換え）→ 獅子岩（約4分）。", "紅葉谷駅へは無料シャトルバス（乗車約3分）。桟橋から歩くと約20〜25分。", "下りの最終は16:30。乗り遅れると歩いて下ります。", "山頂は獅子岩駅から歩いて約30分。獅子岩展望台も眺めがよいです。"]}, {"id": "japanese", "t": "やさしい日本語（見せて使う）", "phrases": [["ありがとうございます", "Arigatō gozaimasu", "Thank you"], ["すみません", "Sumimasen", "Excuse me / sorry"], ["これをください", "Kore o kudasai", "This one, please"], ["いくらですか", "Ikura desu ka", "How much is it?"], ["カードは使えますか", "Kādo wa tsukaemasu ka", "Can I pay by card?"], ["トイレはどこですか", "Toire wa doko desu ka", "Where is the toilet?"], ["ロープウェーの乗り場はどこですか", "Rōpuwē no noriba wa doko desu ka", "Where is the ropeway?"], ["次のフェリーは何時ですか", "Tsugi no ferī wa nanji desu ka", "What time is the next ferry?"], ["写真を撮ってもいいですか", "Shashin o totte mo ii desu ka", "May I take a photo?"], ["牡蠣アレルギーがあります", "Kaki arerugī ga arimasu", "I am allergic to oysters"], ["おいしい！", "Oishii!", "Delicious!"]], "signs": [["大鳥居", "Ō-torii", "The big torii gate"], ["厳島神社", "Itsukushima Jinja", "Itsukushima Shrine"], ["弥山", "Misen", "Mt. Misen"], ["乗り場", "Noriba", "Boarding point"], ["入口 / 出口", "Iriguchi / Deguchi", "Entrance / Exit"], ["満潮 / 干潮", "Manchō / Kanchō", "High tide / Low tide"]], "signsTitle": "よく見る言葉（英語の意味つき）"}],
-foot:"潮位データ：気象庁の潮位表（広島、天文潮位の推算値）を加工して作成しました。数値は表の基準面からの高さ(cm)です。実際の潮位は天気や気圧で変わります。厳島港は広島港より少し早く潮が動きます。料金は2026年12月に確認した内容です。お出かけ前に公式サイトでご確認ください。250cmの線と引き潮の時間帯は目安で、公式の基準ではありません。",
+foot:"潮位データ：気象庁の潮位表（広島、天文潮位の推算値）を加工して作成しました。数値は表の基準面からの高さ(cm)です。実際の潮位は天気や気圧で変わります。厳島港は広島港より少し早く潮が動きます。料金は2026年12月に確認した内容です。お出かけ前に公式サイトでご確認ください。250cmの線は公式ではない目安、歩ける100cmは宮島観光協会の目安です。どちらも目安で、保証ではありません。",
 outOfRange:function(a,b){return"今日は表示できる期間（"+a+"〜"+b+"）の外です。いちばん近い日を表示しています。";},
 dayLabel:function(y,m,d,w){return m+"月"+d+"日（"+DOW_JA[w]+"）";},
 dayShort:function(m,d,w){return m+"/"+d+"（"+DOW_JA[w]+"）";},
 dateShort:function(y,m,d){return y+"年"+m+"月"+d+"日";}}
 };
-var TH=250,LOWBAND=60,LAT=34.296,LNG=132.319;
+var TH=250,WALK=100,LAT=34.296,LNG=132.319;
 function parseKey(k){return{y:+k.slice(0,4),m:+k.slice(4,6),d:+k.slice(6,8)};}
 function dow(k){var p=parseKey(k);return new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay();}
 function hhmm(m){m=Math.round(m);var h=Math.floor(m/60)%24,mm=m%60;return(h<10?"0":"")+h+":"+(mm<10?"0":"")+mm;}
@@ -444,7 +443,9 @@ var nk=KEYS[idx(k)+1];if(nk){D[nk].hi.forEach(function(e){a.push({m:e.m+1440,v:e
 a.sort(function(x,y){return x.m-y.m;});return a;}
 function windows(k,test){var out=[],s=null;for(var m=0;m<=1440;m+=5){var on=test(lvl(k,Math.min(m,1439)));if(on&&s===null)s=m;if(!on&&s!==null){out.push([s,m-5]);s=null;}}if(s!==null)out.push([s,1440]);return out;}
 function afloatW(k){return windows(k,function(v){return v>=TH;});}
-function walkW(k){return D[k].lo.map(function(e){return[Math.max(0,e.m-LOWBAND),Math.min(1439,e.m+LOWBAND),e];});}
+function lowOf(k,a,b){var best=null;for(var m=a;m<=Math.min(b,1439);m+=5){var v=lvl(k,m);if(!best||v<best.v)best={m:m,v:v};}var lo=D[k].lo.filter(function(e){return e.m>=a&&e.m<=b;})[0];return lo||{m:best.m,v:Math.round(best.v)};}
+function walkW(k){return windows(k,function(v){return v<=WALK;}).map(function(w){return[w[0],Math.min(w[1],1439),lowOf(k,w[0],w[1])];});}
+function minLow(k){var v=Infinity;D[k].lo.forEach(function(e){v=Math.min(v,e.v);});return v===Infinity?Math.round(Math.min.apply(null,D[k].h)):v;}
 /* sunrise / sunset for Miyajima (NOAA approximation), minutes after midnight JST */
 function sunTimes(k){var p=parseKey(k),r=Math.PI/180;var n=Math.round((Date.UTC(p.y,p.m-1,p.d)-Date.UTC(p.y,0,1))/864e5)+1;
 var g=2*Math.PI/365*(n-1);var eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
@@ -497,7 +498,7 @@ document.querySelectorAll("[data-lang]").forEach(function(btn){btn.setAttribute(
 renderLive();}
 
 function renderLive(){var L=t(),k=todayInfo.key;var el=$("live");if(!D[k]){el.hidden=true;return;}
-var v=Math.round(lvl(k,todayInfo.min));var near=D[k].lo.some(function(e){return Math.abs(e.m-todayInfo.min)<=LOWBAND;});
+var v=Math.round(lvl(k,todayInfo.min));var near=v<=WALK;
 var st=v>=TH?L.moodAfloat:(near?L.moodWalk:L.moodMoving);
 $("livetxt").innerHTML=L.live("<b>"+hhmm(todayInfo.min)+"</b>",v,"<b>"+st+"</b>");el.hidden=false;
 var ph=v>=TH?PHOTO.hi:(near?PHOTO.lo:PHOTO.hi);var img=$("heroimg");
@@ -515,8 +516,8 @@ function renderAnswers(){var L=t(),k=S.k;var af=afloatW(k),wk=walkW(k),sun=sunTi
 if(af.length){$("vFloat").className="v";$("vFloat").innerHTML=rng(af[0])+(af[1]?'<small>+ '+af.slice(1).map(rng).join(", ")+'</small>':'');$("dFloat").textContent=L.dFloat;}
 else{$("vFloat").className="v none";$("vFloat").textContent=L.noFloat;$("dFloat").textContent=L.dNoFloat;}
 if(wk.length){var day=wk.filter(function(w){return w[1]>sun.rise&&w[0]<sun.set;});var first=(day[0]||wk[0]);var rest=wk.filter(function(w){return w!==first;});
-$("vWalk").className="v";$("vWalk").innerHTML=rng(first)+(rest.length?'<small>+ '+rest.map(rng).join(", ")+'</small>':'');$("dWalk").textContent=L.dWalk(hhmm(first[2].m),first[2].v);}
-else{$("vWalk").className="v none";$("vWalk").textContent=L.noWalk;$("dWalk").textContent="";}
+$("vWalk").className="v";$("vWalk").innerHTML=rng(first)+(rest.length?'<small>+ '+rest.map(rng).join(", ")+'</small>':'');$("dWalk").textContent=(day.length?"":L.nightOnly+" ")+L.dWalk(hhmm(first[2].m),first[2].v);}
+else{$("vWalk").className="v none";$("vWalk").textContent=L.noWalk;$("dWalk").textContent=L.dNoWalk(minLow(k));}
 var bar=seg("n",0,sun.rise)+seg("n",sun.set,1440);wk.forEach(function(w){bar+=seg("w",w[0],w[1]);});af.forEach(function(w){bar+=seg("f",w[0],w[1]);});
 if(isToday())bar+='<span class="now" style="left:'+pct(todayInfo.min)+'"></span>';
 $("tlbar").innerHTML=bar;$("suntxt").textContent=L.sun(hhmm(sun.rise),hhmm(sun.set));}
@@ -537,7 +538,8 @@ var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+L.char
 s+='<rect class="nightb" x="'+X(0)+'" y="'+mt+'" width="'+(X(sun.rise)-X(0))+'" height="'+(H-mt-mb)+'"/><rect class="nightb" x="'+X(sun.set)+'" y="'+mt+'" width="'+(X(1440)-X(sun.set))+'" height="'+(H-mt-mb)+'"/>';
 [0,100,200,300].forEach(function(v){s+='<line class="g" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(ml-6)+'" y="'+(Y(v)+3.5)+'" text-anchor="end">'+v+'</text>';});
 for(var h=0;h<=24;h+=3){s+='<text class="ax" x="'+X(h*60)+'" y="'+(H-8)+'" text-anchor="middle">'+h+'</text>';}
-d.lo.forEach(function(e){var a=Math.max(0,e.m-LOWBAND),b=Math.min(1440,e.m+LOWBAND);s+='<rect class="band-l" x="'+X(a)+'" y="'+mt+'" width="'+(X(b)-X(a))+'" height="'+(H-mt-mb)+'" rx="3"/>';});
+walkW(S.k).forEach(function(w){s+='<rect class="band-l" x="'+X(w[0])+'" y="'+mt+'" width="'+(X(w[1])-X(w[0]))+'" height="'+(H-mt-mb)+'" rx="3"/>';});
+s+='<line class="thw" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(WALK)+'" y2="'+Y(WALK)+'"/><text class="thwl" x="'+(W-mr-3)+'" y="'+(Y(WALK)-6)+'" text-anchor="end">'+L.line100+'</text>';
 var leftCrowd=d.hi.concat(d.lo).some(function(e){return e.m<420&&Math.abs(e.v-TH)<60;});
 s+='<line class="th" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(TH)+'" y2="'+Y(TH)+'"/><text class="thl" x="'+(leftCrowd?(W-mr-3):(ml+4))+'" y="'+(Y(TH)-6)+'" text-anchor="'+(leftCrowd?"end":"start")+'">'+L.line250+'</text>';
 var pts=[];for(var m=0;m<=1440;m+=10){pts.push([X(m),Y(lvl(S.k,Math.min(m,1439)))]);}
@@ -552,7 +554,7 @@ function renderEvents(){var d=D[S.k],L=t();var all=[];d.hi.forEach(function(e){a
 var win=afloatW(S.k);var html="";
 all.forEach(function(e){var note="";
 if(e.t==="H"){var w=win.filter(function(r){return r[0]<=e.m&&e.m<=r[1];})[0];note=w?L.afloatWin(hhmm(w[0]),hhmm(Math.min(w[1],1439))):L.noAfloat;}
-else{note=L.walkAround(hhmm(Math.max(0,e.m-LOWBAND)),hhmm(Math.min(1439,e.m+LOWBAND)));}
+else{var ww=walkW(S.k).filter(function(r){return r[0]<=e.m&&e.m<=r[1];})[0];note=ww?L.walkAround(hhmm(ww[0]),hhmm(ww[1])):L.noWalkLow;}
 html+='<div class="ev"><span class="ty"><i class="dot '+(e.t==="H"?"f":"w")+'"></i>'+(e.t==="H"?L.high:L.low)+'</span><div class="t">'+hhmm(e.m)+'<span>'+e.v+' cm</span></div><p>'+note+'</p></div>';});
 $("events").innerHTML=html;}
 
@@ -647,9 +649,9 @@ $("tm").value=S.tm;$("tmout").textContent=hhmm(S.tm);
 $("nowbtn").hidden=!isToday();
 $("lvlnum").textContent=v;$("lvlunit").textContent=L.level;
 var up=lvl(S.k,Math.min(1439,S.tm+15))-lvl(S.k,Math.max(0,S.tm-15));$("trend").textContent=(up>=0?"↑ "+L.rising:"↓ "+L.falling);
-var near=d.lo.filter(function(e){return Math.abs(e.m-S.tm)<=LOWBAND;})[0];var dot=$("mooddot");
+var near=v<=WALK?(walkW(S.k).filter(function(r){return r[0]<=S.tm&&S.tm<=r[1];})[0]||[0,0,{m:S.tm,v:v}])[2]:null;var dot=$("mooddot");
 if(v>=TH){dot.className="dot f";$("moodtxt").textContent=L.moodAfloat;$("headline").textContent=L.hAfloat;$("sub").textContent=L.sAfloat(v);}
-else if(near){dot.className="dot w";$("moodtxt").textContent=L.moodWalk;$("headline").textContent=L.hWalk;$("sub").textContent=L.sWalk(hhmm(near.m),near.v);}
+else if(near){dot.className="dot w";$("moodtxt").textContent=L.moodWalk;$("headline").textContent=L.hWalk;$("sub").textContent=L.sWalk(hhmm(near.m),v);}
 else{var nx=extremes(S.k).filter(function(e){return e.m>S.tm;})[0];dot.className="dot n";$("moodtxt").textContent=L.moodMoving;$("headline").textContent=L.hMoving;$("sub").textContent=nx?L.sMoving(up>=0,hhmm(nx.m),nx.v,nx.t):"";}
 $("chart").innerHTML=chartSVG();tweenHero();}
 
@@ -679,11 +681,7 @@ start();
 var top=document.getElementById("top"),hero=document.querySelector(".hero");
 function onScroll(){top.classList.toggle("solid",scrollY>Math.max(40,hero.offsetHeight-80));}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
-var red=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-if(red||!("IntersectionObserver" in window))return;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px",threshold:.06});
-function rv(){document.querySelectorAll(".sh:not(.rv),.gd:not(.rv)").forEach(function(el){el.classList.add("rv");io.observe(el);});}
-rv();var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(rv,80);}).observe(document.getElementById("guide"),{childList:true});
+
 })();
 </script>
 </body>
