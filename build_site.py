@@ -2,6 +2,7 @@
 """Builds the static Miyajima tide guide site into ./site (run daily by GitHub Actions).
 Tide data: Japan Meteorological Agency tide tables, Hiroshima (Q8). Falls back to data/tides.txt if the fetch fails."""
 import os, re, sys, html, datetime as dt, urllib.request
+BEACON = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "7653014e9c3d4fd494aa266c960dab25"}\'></script>'
 SITE = os.environ.get("SITE_URL", "https://guitarlove811-ship-it.github.io/miyajima-tide-guide").rstrip("/")
 ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "site")
 JMA = "https://www.data.jma.go.jp/kaiyou/data/db/tide/suisan/txt/{y}/Q8.txt"
@@ -107,7 +108,8 @@ def fmt_ranges(rs):
 def page(title, desc, url, body, extra_ld=""):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{html.escape(title)}</title><meta name="robots" content="index,follow,max-image-preview:large">{head(title, desc, url, extra_ld)}<style>{CSS}</style></head><body>'
-            f'<header><a href="{SITE}/"><i></i>Miyajimap</a></header><main>{body}</main></body></html>')
+            f'<header><a href="{SITE}/"><i></i>Miyajimap</a></header><main>{body}</main>'
+            f'{BEACON}</body></html>')
 
 def crumb_ld(items):
     el = ",".join('{"@type":"ListItem","position":%d,"name":"%s","item":"%s"}' % (i + 1, n, u) for i, (n, u) in enumerate(items))
